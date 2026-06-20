@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admission Process</title>
+<link rel="stylesheet" href="admission.css">
+</head>
+
+<body>
+
+<div class="admission-bg">
+
+  <div class="admission-card">
+
+    <h1>Admission Process</h1>
+    <p class="subtitle">
+      Admissions for the 2025–2026 academic session are open till
+      <strong>September 30</strong>
+    </p>
+
+    <hr>
+
+    <!-- Steps -->
+    <ul class="steps">
+      <li>📝 Step 1: Fill out the online application form</li>
+      <li>📄 Step 2: Submit required documents (ID, marksheets, etc.)</li>
+      <li>✅ Step 3: Wait till your admission is confirmed</li>
+      <li>💳 Step 4: Pay the admission fee to confirm your seat</li>
+    </ul>
+
+    <!-- Info -->
+    <div class="info-box">
+      <h3>Important Information</h3>
+      <p><strong>Eligibility:</strong> 12th pass with PCM</p>
+      <p><strong>Documents:</strong> Marksheets, ID Proof, Photos</p>
+      <p><strong>Help Desk:</strong> admissions@college.edu</p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <a href="javascript:void(0)" class="btn primary" onclick="openForm()">Apply Now</a>
+      <button onclick="window.location.href='chatbot.html'" class="btn primary">💬 Chat with Us</button>
+    </div>
+
+    <!-- Admission Form -->
+    <div id="admissionForm" class="form-box" style="display:none;">
+      <h2>Admission Application Form</h2>
+
+      <form id="admissionFormData">
+
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="email" id="email" placeholder="Email Address" required>
+
+        <input type="tel" id="phone" placeholder="Mobile Number" required>
+
+        <select id="course" required>
+          <option value="">Select Course</option>
+          <option value="Computer Engineering">Computer Engineering</option>
+          <option value="Mechanical Engineering">Mechanical Engineering</option>
+          <option value="Civil Engineering">Civil Engineering</option>
+          <option value="Electrical Engineering">Electrical Engineering</option>
+        </select>
+
+        <button type="submit">Submit Application</button>
+
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- JS -->
+
+<script>
+// Show form
+function openForm() {
+  document.getElementById("admissionForm").style.display = "block";
+}
+
+// Submit form to PHP
+document.getElementById("admissionFormData").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData();
+    formData.append("name", document.getElementById("name").value);
+    formData.append("email", document.getElementById("email").value);
+    formData.append("phone", document.getElementById("phone").value);
+    formData.append("course", document.getElementById("course").value);
+
+    fetch("save_admission.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.text())
+   .then(data => {
+    console.log("Server Response:", data); // 👈 check in console
+    data = data.trim();
+
+    if (data === "success") {
+        alert("🎉 Admission Submitted Successfully!");
+        document.getElementById("admissionFormData").reset();
+    } else {
+        alert("DATA:" + data);
+    }
+})
+    .catch(error => {
+        console.error("Error:", error);
+        alert("⚠️ Server error");
+    });
+});
+</script>
+
+</body>
+</html>

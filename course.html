@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Courses - Brainwave Institute</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+   
+    /* Header */
+    .header {
+      background: #0d6efd;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Courses Section */
+    .courses-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .course-card h3 {
+      margin-top: 0;
+      color: #0d6efd;
+    }
+
+    .duration {
+      background: #e9f2ff;
+      color: #0d6efd;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .apply-btn {
+      background: #0d6efd;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .apply-btn:hover {
+      background: #084298;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: #ccc;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Our Engineering Courses</h1>
+    <p>Choose your future with Brainwave Institute</p>
+  </div>
+
+  <!-- Courses -->
+  <div class="courses-container">
+
+    <div class="course-card">
+      <h3>💻 Computer Science Engineering</h3>
+      <span class="duration">4 Years</span>
+      <p>Programming, AI, Data Science, Software Development.</p>
+      <p>chat with us for more Information</p>
+      <button onclick="window.location.href='chatbot.html'"  >💬 Chat with Us</button>
+    </div>
+
+    <div class="course-card">
+      <h3>🤖 Artificial Intelligence Technology</h3>
+      <span class="duration">4 Years</span>
+      <p>Machine Learning, Robotics, AI Systems.</p>
+      <p>chat with us for more Information</p>
+      <button onclick="window.location.href='chatbot.html'">💬 Chat with Us</button>
+    </div>
+
+    <div class="course-card">
+      <h3>⚙ Mechanical Engineering</h3>
+      <span class="duration">4 Years</span>
+      <p>Design, Manufacturing, Thermodynamics.</p>
+      <p>chat with us for more Information</p>
+      <button onclick="window.location.href='chatbot.html'">💬 Chat with Us</button>
+    </div>
+
+    <div class="course-card">
+      <h3>⚡ Electrical Engineering</h3>
+      <span class="duration">4 Years</span>
+      <p>Power Systems, Electronics, Control Systems.</p>
+      <p>chat with us for more Information</p>
+      <button onclick="window.location.href='chatbot.html'">💬 Chat with Us</button>
+    </div>
+
+    <div class="course-card">
+      <h3>🏗 Civil Engineering</h3>
+      <span class="duration">4 Years</span>
+      <p>Construction, Structural Design, Infrastructure.</p>
+      <p>chat with us for more Information</p>
+      <button onclick="window.location.href='chatbot.html'">💬 Chat with Us</button>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2026 Brainwave Institute | All Rights Reserved
+  </div>
+
+</body>
+
+</html>
