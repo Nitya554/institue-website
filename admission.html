@@ -100,6 +100,11 @@ document.getElementById("admissionFormData").addEventListener("submit", function
 
     if (data === "success") {
         alert("🎉 Admission Submitted Successfully!");
+        if (data === "success") {
+
+    alert("🎉 Admission Submitted Successfully!");
+    window.location.href = "index.html";
+}
         document.getElementById("admissionFormData").reset();
     } else {
         alert("DATA:" + data);
