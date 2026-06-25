@@ -1,21 +1,14 @@
 body {
     font-family: Arial, sans-serif;
-    background: #f0f2f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     margin: 0;
+    padding: 0;
 }
 
 .chat-container {
-    width: 900px;
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    max-width: 900px;
+    height: 90vh;
+    margin: auto;
 }
 
 header {
@@ -87,79 +80,126 @@ button:hover {
 .homepage-buttons button:hover {
   background: #005f87;
 }
-/* Hero Section */
-.hero {
-  width: 100%;
-  height: 85vh;
-  background: url('images/girl.jpg') no-repeat center center/cover;
-  position: relative;
+
+/* HERO SECTION */
+.hero{
+    width:100%;
+    min-height:100vh;
+    background:url('images/girl.jpg') center center/cover no-repeat;
+    position:relative;
 }
 
-.hero-overlay {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
+.hero-overlay{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:30px;
 
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.75) 0%,
-    rgba(0, 0, 0, 0.6) 30%,
-    rgba(0, 0, 0, 0.35) 55%,
-    rgba(0, 0, 0, 0.15) 75%,
-    rgba(0, 0, 0, 0.05) 100%
-  );
+    background:linear-gradient(
+        to right,
+        rgba(0,0,0,0.8),
+        rgba(0,0,0,0.3)
+    );
 }
 
-.hero-content {
-  color: white;
-  padding: 30px;
-  max-width: 600px;
+.hero-content{
+    color:white;
+    max-width:700px;
 }
 
-.hero-content h1 {
-  font-size: 2.2em;
-  font-weight: bold;
-  margin-bottom: 15px;
+.hero-content h1{
+    font-size:3rem;
+    line-height:1.2;
 }
 
-.hero-content p {
-  font-size: 1.1em;
-  margin-bottom: 20px;
-  line-height: 1.5;
+.hero-content p{
+    font-size:1.2rem;
+    line-height:1.6;
 }
 
-.hero-content button {
-  padding: 12px 25px;
-  font-size: 1.1em;
-  background: #005f87;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+.college-logo {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
 }
 
-.hero-content button:hover {
-  background: #005f87;
-}
-@media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 1.8em;
-  }
-
-  .hero-content p {
-    font-size: 1em;
-  }
+/* Mobile */
+@media screen and (max-width:768px){
+    .college-logo{
+        width:120px;
+    }
 }
 
-.section {
-  padding: 60px 8%;
+/* Small Mobile */
+@media screen and (max-width:480px){
+    .college-logo{
+        width:90px;
+    }
 }
 
-.section h2 {
-  text-align: center;
-  margin-bottom: 40px;
-  font-size: 32px;
+.hero-content button{
+    padding:12px 20px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+/* TABLET */
+
+@media screen and (min-width:769px) and (max-width:1024px){
+
+.hero-content h1{
+    font-size:2.5rem;
+}
+
+.hero-content{
+    max-width:80%;
+}
+
+.button-group button{
+    width:48%;
+}
+}
+
+/* MOBILE */
+
+@media screen and (max-width:768px){
+
+.hero-overlay{
+    justify-content:center;
+    text-align:center;
+}
+
+.hero-content{
+    width:95%;
+}
+
+.hero-content h1{
+    font-size:2rem;
+}
+
+.hero-content p{
+    font-size:1rem;
+}
+
+
+.hero-content button{
+    width:100%;
+    display:block;
+    margin:8px 0;
+}
+
+.button-group{
+    flex-direction:column;
+}
+
+.button-group button{
+    width:100%;
+}
 }
 
 /* Cards */
@@ -252,7 +292,11 @@ button:hover {
     border-radius: 20px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
 }
-
+textarea,
+input{
+    width:100%;
+    box-sizing:border-box;
+}
 .form-container h1 {
     text-align: center;
     color: #0d6efd;
@@ -363,4 +407,217 @@ button:hover {
 
 .form-container a:hover{
     text-decoration:underline;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+.notice-box{
+    width:90%;
+    max-width:800px;
+    margin:auto;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+footer{
+    background:#2563eb;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+
+  .hero-content{
+    padding:20px;
+    max-width:100%;
+  }
+
+  .college-logo{
+    width:120px;
+    height:auto;
+  }
+
+  .hero-content h1{
+    font-size:1.8rem;
+    line-height:1.2;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+  .hero-content button{
+    width:100%;
+    margin:5px 0;
+    font-size:1rem;
+    padding:12px;
+  }
+
+}
+/* =========================
+   MOBILE (up to 768px)
+========================= */
+@media screen and (max-width: 768px) {
+
+  .hero {
+    min-height: 100vh;
+    background-position: center;
+  }
+
+  .hero-overlay {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-content {
+    width: 90%;
+    max-width: 100%;
+    padding: 15px;
+    margin: auto;
+  }
+
+  .college-logo {
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .hero-content button {
+    width: 100%;
+    display: block;
+    margin: 8px 0;
+    font-size: 16px;
+    padding: 12px;
+  }
+}
+
+/* =========================
+   TABLET (769px - 1024px)
+========================= */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+  .hero-content {
+    width: 80%;
+    max-width: 700px;
+    padding: 25px;
+  }
+
+  .college-logo {
+    width: 180px;
+    height: auto;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-content button {
+    width: 48%;
+    margin: 5px;
+  }
+}
+
+/* =========================
+   LARGE DESKTOP
+========================= */
+@media screen and (min-width: 1025px) {
+
+  .hero-content {
+    max-width: 700px;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+}
+
+/* Images responsive */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent page overflow */
+html, body {
+  overflow-x: hidden;
+}
+
+.button-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.button-group button{
+    flex:1;
+    min-width:150px;
+}
+
+@media(max-width:768px){
+    .button-group{
+        flex-direction:column;
+    }
+
+    .button-group button{
+        width:100%;
+    }
+}
+
+/* Chatbot Mobile Responsive */
+@media screen and (max-width: 768px) {
+
+    .chat-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    header {
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    .chat-box {
+        padding: 10px;
+    }
+
+    .bot-message,
+    .user-message {
+        max-width: 90%;
+        font-size: 14px;
+    }
+
+    .input-area {
+        display: flex;
+        width: 100%;
+    }
+
+    .input-area input {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    .input-area button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
 }

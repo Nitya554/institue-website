@@ -97,6 +97,10 @@ table td{
 .back-btn:hover{
     background:#1d4ed8;
 }
+.table-container{
+    overflow-x:auto;
+}
+
 
 </style>
 
@@ -105,6 +109,7 @@ table td{
 
 <h1>🏆 Best Student of the Year</h1>
 
+<div class="table-container">
 <table>
 
 <tr>
