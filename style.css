@@ -621,3 +621,48 @@ html, body {
         font-size: 14px;
     }
 }
+
+.gallery-title{
+    text-align:center;
+    color:#2563eb;
+    margin-top:20px;
+}
+
+.gallery{
+    width:90%;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+h2{
+    margin-left:5%;
+    color:#0d6efd;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+.gallery{
+    grid-template-columns:1fr;
+}
+
+.gallery img{
+    height:220px;
+}
+
+}
