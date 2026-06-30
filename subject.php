@@ -19,22 +19,22 @@ $subject=$_GET['subject'];
 <div class="card-container">
 
 <a class="card"
-href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=Notes">
+href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=notes">
 Notes
 </a>
 
 <a class="card"
-href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=Syllabus">
+href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=syllabus">
 Syllabus
 </a>
 
 <a class="card"
-href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=GTU Paper">
+href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=gtu_paper">
 GTU Papers
 </a>
 
 <a class="card"
-href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=Practical">
+href="study_material.php?branch=<?php echo $branch; ?>&semester=<?php echo $semester; ?>&subject=<?php echo $subject; ?>&category=practical">
 Practicals
 </a>
 

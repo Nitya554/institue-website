@@ -21,6 +21,8 @@ $result = $conn->query($sql);
 <head>
 <title>Student Results</title>
 
+<link rel="stylesheet" href="style.css">
+
 <style>
 
 body{

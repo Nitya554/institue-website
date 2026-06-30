@@ -1,15 +1,17 @@
 <?php
 
-$conn = mysqli_connect("localhost","root","","brainwave_db");
+$conn=mysqli_connect("localhost","root","","brainwave_db");
 
-$subject = $_GET['subject'];
-$category = $_GET['category'];
+$subject=$_GET['subject'] ?? '';
+$category=$_GET['category'] ?? '';
 
 $sql = "SELECT * FROM study_materials
-        WHERE subject='$subject'
-        AND category='$category'";
+        WHERE LOWER(subject)=LOWER('$subject')
+        AND LOWER(category)=LOWER('$category')";
 
-$result = mysqli_query($conn,$sql);
+$result=mysqli_query($conn,$sql);
+
+echo "Rows Found : ".mysqli_num_rows($result);
 
 ?>
 
@@ -17,12 +19,13 @@ $result = mysqli_query($conn,$sql);
 <html>
 <head>
 <title>Study Materials</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2><?php echo ucfirst($category); ?></h2>
+<h2 class="page-title"><?php echo ucfirst($category); ?></h2>
 
-<table border="1" cellpadding="10">
+<table class="material-table">
 
 <tr>
     <th>Subject</th>

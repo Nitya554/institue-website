@@ -12,7 +12,10 @@
     Branch:
     <select name="branch" required>
         <option value="computer">Computer</option>
-        <option value="it">IT</option>
+        <option value="ai">AI</option>
+          <option value="civil">Civil</option>
+            <option value="electrical">Electrical</option>
+              <option value="mechanical">Mechanical</option>
     </select>
 
     <br><br>
