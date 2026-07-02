@@ -1,16 +1,16 @@
 <?php
-include('auth.php');
-$conn = new mysqli(
-"localhost",
-"root",
-"",
-"brainwave_db"
-);
 
-$result =
-$conn->query(
-"SELECT * FROM notices"
-);
+session_start();
+
+if(!isset($_SESSION['user']))
+{
+header("Location:login.html");
+exit();
+}
+
+$conn=mysqli_connect("localhost","root","","brainwave_db");
+
+$result=mysqli_query($conn,"SELECT * FROM notice_board ORDER BY id DESC");
 
 ?>
 
@@ -20,38 +20,68 @@ $conn->query(
 
 <title>Notice Board</title>
 
-<link rel="stylesheet"
-href="style.css">
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+}
+
+.notice{
+
+width:80%;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 8px gray;
+}
+
+h2{
+text-align:center;
+color:#2563eb;
+}
+
+.date{
+color:gray;
+font-size:14px;
+}
+
+</style>
 
 </head>
 
 <body>
 
-<h1 style="text-align:center;color:white;">
-📢 Notice Board
-</h1>
-
-<div class="notice-board">
+<h2>Notice Board</h2>
 
 <?php
 
-while($row=$result->fetch_assoc()){
+while($row=mysqli_fetch_assoc($result))
+{
 
-echo "
-<div class='notice-card'>
+?>
 
-<h2>".$row['title']."</h2>
+<div class="notice">
 
-<p>".$row['description']."</p>
+<h3><?php echo $row['title']; ?></h3>
+
+<p><?php echo $row['notice']; ?></p>
+
+<p class="date">
+
+<?php echo $row['notice_date']; ?>
+
+</p>
 
 </div>
-";
+
+<?php
 
 }
 
 ?>
 
-</div>
-
 </body>
 </html>
+

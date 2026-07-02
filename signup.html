@@ -59,48 +59,80 @@
 <body>
   <div class="signup-container">
     <h2>Create Account</h2>
-    <form id="signupForm">
-      <input type="text" id="signupName" placeholder="Full Name" required />
-      <input type="email" id="signupEmail" placeholder="Email" required />
-      <input type="password" id="signupPassword" placeholder="Password" required />
-      <button type="submit">Sign Up</button>
-    </form>
+   <form id="signupForm">
+
+<h3>Create Password</h3>
+
+<label>Register As</label><br>
+
+<input type="radio" name="user_type" value="student" checked>
+Student
+
+<input type="radio" name="user_type" value="faculty">
+Faculty
+
+<br><br>
+
+<label>Enrollment No / Faculty ID</label>
+
+<input
+type="text"
+id="userid"
+required>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+required>
+
+<button>
+Create Password
+</button>
+
+</form>
     <div class="link">
       Already have an account? <a href="login.html">Login</a>
     </div>
   </div>
 
   <script>
-document.getElementById("signupForm").addEventListener("submit", function(e) {
+document.getElementById("signupForm").addEventListener("submit",function(e){
 
-    e.preventDefault();
+e.preventDefault();
 
-    const formData = new FormData();
+let fd=new FormData();
 
-    formData.append(
-        "name",
-        document.getElementById("signupName").value
-    );
+fd.append("userid",
+document.getElementById("userid").value);
 
-    formData.append(
-        "email",
-        document.getElementById("signupEmail").value
-    );
+fd.append("password",
+document.getElementById("password").value);
 
-    formData.append(
-        "password",
-        document.getElementById("signupPassword").value
-    );
+fd.append("type",
+document.querySelector('input[name="user_type"]:checked').value);
 
-    fetch("signup.php", {
-        method: "POST",
-        body: formData
-    })
-    .then(response => response.text())
-    .then(data => {
-        alert(data);
-        window.location.href = "login.html";
-    });
+fetch("signup.php",{
+
+method:"POST",
+
+body:fd
+
+})
+
+.then(r=>r.text())
+
+.then(data=>{
+
+alert(data);
+
+if(data=="Password Created")
+{
+window.location="login.html";
+}
+
+});
 
 });
 </script>

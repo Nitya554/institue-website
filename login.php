@@ -2,40 +2,71 @@
 
 session_start();
 
-$conn = new mysqli(
-"localhost",
-"root",
-"",
-"brainwave_db"
-);
+$conn = new mysqli("localhost","root","","brainwave_db");
 
-$email = $_POST['email'];
+$id = $_POST['id'];
 $password = $_POST['password'];
+$type = $_POST['type'];
 
-$sql = "
-SELECT *
-FROM users
-WHERE email='$email'
-AND password='$password'
-";
-
-$result = $conn->query($sql);
-
-if($result->num_rows > 0)
+if($type=="student")
 {
-    $row = $result->fetch_assoc();
 
-    $_SESSION['user'] = $email;
+$sql="SELECT * FROM students
+WHERE enrollment_no='$id'
+AND password='$password'";
 
-    echo json_encode([
-        "status" => "success",
-        "name" => $row['name']
-    ]);
+$redirect="student_dashboard.php";
+
+}
+
+else if($type=="faculty")
+{
+
+$sql="SELECT * FROM faculty
+WHERE faculty_id='$id'
+AND password='$password'";
+
+$redirect="faculty_dashboard.php";
+
+}
+
+else
+{
+
+$sql="SELECT * FROM admin
+WHERE username='$id'
+AND password='$password'";
+
+$redirect="admin_dashboard.php";
+
+}
+
+$result=mysqli_query($conn,$sql);
+
+if(mysqli_num_rows($result)>0)
+{
+
+$_SESSION['user']=$id;
+$_SESSION['role']=$type;
+
+echo json_encode([
+
+"status"=>"success",
+
+"redirect"=>$redirect
+
+]);
+
 }
 else
 {
-    echo json_encode([
-        "status" => "error"
-    ]);
+
+echo json_encode([
+
+"status"=>"error"
+
+]);
+
 }
+
 ?>

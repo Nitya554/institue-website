@@ -2,12 +2,14 @@
 <html>
 <head>
     <title>Upload Study Material</title>
+    <link rel="stylesheet" href="admin_upload.css">
 </head>
 <body>
+<div class="form-container">
+    <h2>Upload Study Material</h2>
 
-<h2>Upload Study Material</h2>
-
-<form action="upload_material.php" method="POST" enctype="multipart/form-data">
+    <form action="upload_material.php" method="POST" enctype="multipart/form-data">
+ 
 
     Branch:
     <select name="branch" required>

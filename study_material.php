@@ -1,4 +1,13 @@
 <?php
+session_start();
+
+if(!isset($_SESSION['user']))
+{
+    header("Location: login.html");
+    exit();
+}
+?>
+<?php
 
 $conn=mysqli_connect("localhost","root","","brainwave_db");
 

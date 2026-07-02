@@ -1,33 +1,70 @@
 <?php
 
-$conn = new mysqli(
+$conn=new mysqli(
 "localhost",
 "root",
 "",
 "brainwave_db"
 );
 
-if(isset($_POST['name']))
+$id=$_POST['userid'];
+
+$password=$_POST['password'];
+
+$type=$_POST['type'];
+
+if($type=="student")
 {
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $password = $_POST['password'];
 
-    $sql = "INSERT INTO users(name,email,password)
-            VALUES('$name','$email','$password')";
+$sql="SELECT * FROM students
+WHERE enrollment_no='$id'";
 
-    if($conn->query($sql))
-    {
-        echo "Signup Successful";
-    }
-    else
-    {
-        echo "Database Error";
-    }
+$result=$conn->query($sql);
+
+if($result->num_rows>0)
+{
+
+$conn->query("UPDATE students
+SET password='$password'
+WHERE enrollment_no='$id'");
+
+echo "Password Created";
+
 }
 else
 {
-    echo "No Data Received";
+
+echo "Enrollment Number Not Found";
+
+}
+
+}
+
+else
+{
+
+$sql="SELECT * FROM faculty
+WHERE faculty_id='$id'";
+
+$result=$conn->query($sql);
+
+if($result->num_rows>0)
+{
+
+$conn->query("UPDATE faculty
+SET password='$password'
+WHERE faculty_id='$id'");
+
+echo "Password Created";
+
+}
+else
+{
+
+echo "Faculty ID Not Found";
+
+}
+
 }
 
 ?>
