@@ -124,6 +124,11 @@ color:white;
 
 </a>
 
+<a href="admin_upload_result.php" class="card">
+
+<h2>Upload Result</h2>
+
+</a>
 
 
 <a href="logout.php" class="card">

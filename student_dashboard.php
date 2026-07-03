@@ -79,11 +79,11 @@ Notice Board
 Study Material
 </a>
 
-<a href="result.php" class="card">
-Results
+<a href="student_result.php" class="card">
+My Result
 </a>
 
-<a href="profile.php" class="card">
+<a href="student_profile.php" class="card">
 Profile
 </a>
 
