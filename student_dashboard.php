@@ -71,6 +71,11 @@ background:#1565c0;
 
 <h1>Student Dashboard</h1>
 
+<a href="chatbot.html" class="card">
+
+Chatbot
+
+</a>
 <a href="notice.php" class="card">
 Notice Board
 </a>
@@ -85,6 +90,18 @@ My Result
 
 <a href="student_profile.php" class="card">
 Profile
+</a>
+
+<a href="my_attendance.php" class="card">
+📅 My Attendance
+</a>
+
+<a href="student_assignments.php" class="card">
+📄 My Assignments
+</a>
+
+<a href="student_timetable.php" class="card">
+📅 My Timetable
 </a>
 
 <a href="logout.php" class="card">

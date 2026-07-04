@@ -1,29 +1,17 @@
 <?php
-
 session_start();
+include("db.php");
 
-if(!isset($_SESSION['user']) || $_SESSION['role']!="student")
-{
-    header("Location:login.html");
-    exit();
-}
+$enrollment = $_SESSION['user'];
 
-$conn=mysqli_connect("localhost","root","","brainwave_db");
+$sql = "SELECT * FROM students WHERE enrollment_no='$enrollment'";
+$result = mysqli_query($conn,$sql);
 
-$id=$_SESSION['user'];
-
-$sql="SELECT * FROM students WHERE enrollment_no='$id'";
-
-$result=mysqli_query($conn,$sql);
-
-$row=mysqli_fetch_assoc($result);
-
+$row = mysqli_fetch_assoc($result);
 ?>
 
 <!DOCTYPE html>
-
 <html>
-
 <head>
 
 <title>Student Profile</title>
@@ -33,39 +21,66 @@ $row=mysqli_fetch_assoc($result);
 body{
 font-family:Arial;
 background:#f2f2f2;
+margin:0;
+padding:0;
 }
 
-.box{
-width:400px;
-margin:60px auto;
+.container{
+width:500px;
+margin:40px auto;
 background:white;
-padding:30px;
+padding:25px;
 border-radius:10px;
-box-shadow:0 0 10px gray;
+box-shadow:0px 0px 10px gray;
+}
+
+.profile{
 text-align:center;
 }
 
+.profile img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:3px solid blue;
+}
+
 h2{
-color:#2563eb;
+color:blue;
 }
 
-p{
-font-size:18px;
-margin:15px 0;
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
 }
 
-.btn{
-display:block;
-background:#2563eb;
-color:white;
+td{
 padding:12px;
-margin-top:15px;
-text-decoration:none;
-border-radius:6px;
+border-bottom:1px solid #ddd;
 }
 
-.btn:hover{
-background:#1e40af;
+.button{
+margin-top:20px;
+text-align:center;
+}
+
+.button a{
+text-decoration:none;
+}
+
+.button button{
+padding:10px 20px;
+margin:8px;
+background:blue;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.button button:hover{
+background:#003399;
 }
 
 </style>
@@ -74,30 +89,74 @@ background:#1e40af;
 
 <body>
 
-<div class="box">
+<div class="container">
 
-<h2>Student Profile</h2>
+<div class="profile">
 
-<p>
-<b>Enrollment Number:</b><br>
-<?php echo $row['enrollment_no']; ?>
-</p>
+<?php
+if($row['photo']=="")
+{
+?>
+<img src="images/user.png">
+<?php
+}
+else
+{
+?>
+<img src="images/<?php echo $row['photo']; ?>">
+<?php
+}
+?>
 
-<p>
-<b>Role:</b><br>
-Student
-</p>
+<h2><?php echo $row['student_name']; ?></h2>
 
-<a href="change_password.php" class="btn">
-Change Password
+</div>
+
+<table>
+
+<tr>
+<td><b>Enrollment No</b></td>
+<td><?php echo $row['enrollment_no']; ?></td>
+</tr>
+
+<tr>
+<td><b>Branch</b></td>
+<td><?php echo $row['branch']; ?></td>
+</tr>
+
+<tr>
+<td><b>Semester</b></td>
+<td><?php echo $row['semester']; ?></td>
+</tr>
+
+<tr>
+<td><b>Mobile</b></td>
+<td><?php echo $row['mobile']; ?></td>
+</tr>
+
+</table>
+
+<div class="button">
+
+<a href="edit_profile.php">
+<button>Edit Profile</button>
 </a>
 
-<a href="logout.php" class="btn">
-Logout
+<a href="change_password.php">
+<button>Change Password</button>
+</a>
+
+<a href="student_result.php">
+<button>My Result</button>
+</a>
+
+<a href="logout.php">
+<button>Logout</button>
 </a>
 
 </div>
 
-</body>
+</div>
 
+</body>
 </html>

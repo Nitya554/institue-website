@@ -130,6 +130,9 @@ color:white;
 
 </a>
 
+<a href="promote_students.php" class="card">
+    <h2>⬆ Promote All Students</h2>
+</a>
 
 <a href="logout.php" class="card">
 

@@ -79,6 +79,13 @@ background:#2e7d32;
 
 <h1>Faculty Dashboard</h1>
 
+<a href="chatbot.html" class="card">
+
+Chatbot
+
+</a>
+
+
 <a href="upload_notice.php" class="card">
 
 Upload Notice
@@ -89,6 +96,18 @@ Upload Notice
 
 Upload Study Material
 
+</a>
+
+<a href="attendance.php" class="card">
+📝 Mark Attendance
+</a>
+
+<a href="upload_assignment.php" class="card">
+📄 Upload Assignment
+</a>
+
+<a href="upload_timetable.php" class="card">
+📅 Add Timetable
 </a>
 
 <a href="logout.php" class="card">
