@@ -81,7 +81,11 @@ cursor:pointer;
 
 <td><?php echo $row['enrollment_no']; ?></td>
 
+<<<<<<< HEAD
 <td><?php echo $row['student_name']; ?></td>
+=======
+<td><?php echo $row['students_name']; ?></td>
+>>>>>>> 1db0ec488451f9d639d184aa441fbaeb4c60d1d5
 
 <td>
 

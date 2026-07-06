@@ -66,6 +66,7 @@ async function getBotResponse(input) {
         })
     });
 
+<<<<<<< HEAD
     function startVoice() {
 
     if (!('webkitSpeechRecognition' in window)) {
@@ -99,6 +100,8 @@ async function getBotResponse(input) {
 
 }
 
+=======
+>>>>>>> 1db0ec488451f9d639d184aa441fbaeb4c60d1d5
     const data = await response.json();
     return data.choices[0].message.content;   
 }
