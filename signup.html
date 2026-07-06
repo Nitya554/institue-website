@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Signup</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(120deg, #2563eb, #1e40af);
+      font-family: Arial, sans-serif;
+    }
+    .signup-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    .signup-container{
+    width:90%;
+    max-width:350px;
+}
+@media(max-width:600px){
+
+.signup-container{
+    width:95%;
+    padding:20px;
+}
+
+}
+    h2 { text-align: center; color: #2563eb; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background: #1e40af; }
+    .link { text-align: center; margin-top: 10px; }
+    .link a { color: #2563eb; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Create Account</h2>
+   <form id="signupForm">
+
+<h3>Create Password</h3>
+
+<label>Register As</label><br>
+
+<input type="radio" name="user_type" value="student" checked>
+Student
+
+<input type="radio" name="user_type" value="faculty">
+Faculty
+
+<br><br>
+
+<label>Enrollment No / Faculty ID</label>
+
+<input
+type="text"
+id="userid"
+required>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+required>
+
+<button>
+Create Password
+</button>
+
+</form>
+    <div class="link">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <script>
+document.getElementById("signupForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let fd=new FormData();
+
+fd.append("userid",
+document.getElementById("userid").value);
+
+fd.append("password",
+document.getElementById("password").value);
+
+fd.append("type",
+document.querySelector('input[name="user_type"]:checked').value);
+
+fetch("signup.php",{
+
+method:"POST",
+
+body:fd
+
+})
+
+.then(r=>r.text())
+
+.then(data=>{
+
+alert(data);
+
+if(data=="Password Created")
+{
+window.location="login.html";
+}
+
+});
+
+});
+</script>
+</body>
+</html>

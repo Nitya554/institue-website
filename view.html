@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brainwave Institute - Details</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* General body + background */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0d6efd, #20c997);
+      min-height: 100vh;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Dark mode */
+    body.dark {
+      background: #121212;
+      color: white;
+    }
+
+    /* Dark mode card */
+    body.dark .card {
+      background: #1f1f1f;
+      color: white;
+    }
+
+    /* Dark mode toggle button */
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #0d6efd;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    /* Section styling */
+    .section {
+      padding: 60px 8%;
+    }
+
+    .section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+      color: #78abf8;
+    }
+
+    /* Divider under headings */
+    .divider {
+      height: 4px;
+      width: 80px;
+      background: #0d6efd;
+      margin: 0 auto 30px;
+      border-radius: 5px;
+    }
+
+    /* Card container grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    /* Individual card */
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card i {
+      font-size: 40px;
+      color: #0d6efd;
+      margin-bottom: 15px;
+    }
+
+    /* Testimonial styling */
+    .testimonial {
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* Scholarship badge */
+    .badge {
+      background: #0d6efd;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: #ccc;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-toggle" onclick="toggleDark()">🌙</button>
+
+  <!-- 1️⃣ Why Choose Us -->
+  <section class="section">
+    <h2>Why Choose Us</h2>
+    <div class="divider"></div>
+    <div class="cards">
+      <div class="card">
+        <i>🎓</i>
+        <h3>Experienced Faculty</h3>
+        <p>Learn from highly qualified professors.</p>
+      </div>
+      <div class="card">
+        <i>🧪</i>
+        <h3>Modern Labs</h3>
+        <p>State-of-the-art laboratories & facilities.</p>
+      </div>
+      <div class="card">
+        <i>📚</i>
+        <h3>Industry Curriculum</h3>
+        <p>Updated syllabus as per industry needs.</p>
+      </div>
+      <div class="card">
+        <i>🏆</i>
+        <h3>Top Placements</h3>
+        <p>95% placement assistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2️⃣ Placement Highlights -->
+  <section class="section" style="background:#f4f8ff;">
+    <h2>Placement Highlights</h2>
+    <div class="divider"></div>
+    <div class="cards">
+      <div class="card">
+        <h3>₹18 LPA</h3>
+        <p>Highest Package</p>
+      </div>
+      <div class="card">
+        <h3>₹6 LPA</h3>
+        <p>Average Package</p>
+      </div>
+      <div class="card">
+        <h3>300+</h3>
+        <p>Recruiting Companies</p>
+      </div>
+      <div class="card">
+        <h3>95%</h3>
+        <p>Placement Rate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3️⃣ Student Testimonials -->
+  <section class="section">
+    <h2>Student Testimonials</h2>
+    <div class="divider"></div>
+    <div class="cards">
+      <div class="card testimonial">
+        ⭐⭐⭐⭐⭐
+        <p>"Best engineering college with great faculty."</p>
+        <b>- Rahul, CSE</b>
+      </div>
+      <div class="card testimonial">
+        ⭐⭐⭐⭐⭐
+        <p>"Excellent placements and learning environment."</p>
+        <b>- Priya, AI</b>
+      </div>
+      <div class="card testimonial">
+        ⭐⭐⭐⭐⭐
+        <p>"Modern labs and helpful professors."</p>
+        <b>- Amit, Mechanical</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4️⃣ Scholarships Section -->
+  <section class="section" style="background:#f4f8ff;">
+    <h2>Scholarships Available</h2>
+    <div class="divider"></div>
+    <div class="cards">
+      <div class="card">
+        <h3>Merit Scholarship</h3>
+        <p>For top academic performers.</p>
+        <span class="badge">Up to 50% Fee Waiver</span>
+      </div>
+      <div class="card">
+        <h3>Sports Quota</h3>
+        <p>For national & state level players.</p>
+        <span class="badge">Special Support</span>
+      </div>
+      <div class="card">
+        <h3>SC / ST Support</h3>
+        <p>Government aided scholarships.</p>
+        <span class="badge">As per Norms</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 Brainwave Institute | All Rights Reserved
+  </div>
+
+  <!-- JS Dark Mode -->
+  <script>
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+
+</body>
+</html>
