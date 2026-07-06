@@ -19,7 +19,7 @@ $result = $conn->query($sql);
 <!DOCTYPE html>
 <html>
 <head>
-<title>Student Results</title>
+<title>Student Result</title>
 
 <link rel="stylesheet" href="style.css">
 
