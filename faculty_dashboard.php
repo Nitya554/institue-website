@@ -110,6 +110,10 @@ Upload Study Material
 📅 Add Timetable
 </a>
 
+<a href="faculty_profile.php" class="card">
+My Profile
+</a>
+
 <a href="logout.php" class="card">
 
 Logout
