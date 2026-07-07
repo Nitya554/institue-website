@@ -66,42 +66,9 @@ async function getBotResponse(input) {
         })
     });
 
-<<<<<<< HEAD
-    function startVoice() {
 
-    if (!('webkitSpeechRecognition' in window)) {
-        alert("Voice Search is not supported in this browser.");
-        return;
-    }
+  
 
-    const recognition = new webkitSpeechRecognition();
-
-    recognition.lang = "en-IN";
-
-    recognition.continuous = false;
-
-    recognition.interimResults = false;
-
-    recognition.start();
-
-    recognition.onresult = function(event){
-
-        let voiceText = event.results[0][0].transcript;
-
-        document.getElementById("userInput").value = voiceText;
-
-    };
-
-    recognition.onerror = function(){
-
-        alert("Voice recognition failed.");
-
-    };
-
-}
-
-=======
->>>>>>> 1db0ec488451f9d639d184aa441fbaeb4c60d1d5
     const data = await response.json();
     return data.choices[0].message.content;   
 }
