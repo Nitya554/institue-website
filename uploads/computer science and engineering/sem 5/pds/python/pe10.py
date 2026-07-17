@@ -1,0 +1,8 @@
+mylist=(2,4,5,7,8,9,7,4,5,7)
+mylist1=(3,4,5,6,7,8,4,3,4,5)
+print(mylist)
+print("display 5th eelement",mylist[4])
+print("display last 4th element",mylist[-4])
+print("Concatenate",mylist+mylist1)
+b=sum((mylist,mylist1),())
+print("sum=",b)

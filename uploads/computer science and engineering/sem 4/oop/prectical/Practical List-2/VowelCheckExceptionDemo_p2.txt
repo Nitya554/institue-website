@@ -1,0 +1,43 @@
+public class VowelCheckExceptionDemo_p2 {
+
+    // Custom exception class
+    static class NoVowelException extends Exception {
+        public NoVowelException(String message) {
+            super(message);
+        }
+    }
+
+    // Method that checks if the string contains vowels
+    public static void checkVowels(String input) throws NoVowelException {
+        if (input == null || input.isEmpty()) {
+            throw new NoVowelException("The input string is empty or null.");
+        }
+
+        // Check for vowels
+        boolean hasVowel = false;
+        for (char c : input.toLowerCase().toCharArray()) {
+            if ("aeiou".indexOf(c) != -1) {
+                hasVowel = true;
+                break;
+            }
+        }
+
+        if (!hasVowel) {
+            throw new NoVowelException("The string \"" + input + "\" does not contain any vowels.");
+        }
+
+        System.out.println("The string \"" + input + "\" contains vowels.");
+    }
+
+    public static void main(String[] args) {
+        String[] testStrings = {"sky", "hello", "rhythm", "world", "bcd"}; // Sample strings to test
+
+        for (String str : testStrings) {
+            try {
+                checkVowels(str);
+            } catch (NoVowelException e) {
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+}

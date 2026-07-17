@@ -1,41 +1,176 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>mechanical Sem 1</title>
-<link rel="stylesheet" href="style.css">
+<title>Mechanical Engineering - Semester 1</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+    font-weight:600;
+}
+
+/* INFO */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    color:#cbd5f5;
+}
+
+/* GRID */
+.card-container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#1e3c72;
+    padding:22px;
+    border-radius:16px;
+    text-decoration:none;
+    box-shadow:0 12px 25px rgba(0,0,0,0.35);
+    transition:0.3s ease;
+    position:relative;
+}
+
+.card h3{
+    margin:0 0 10px;
+    font-size:18px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+}
+
+/* BADGE */
+.badge{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:#2563eb;
+    color:white;
+    font-size:11px;
+    padding:5px 12px;
+    border-radius:20px;
+}
+
+/* EXTRA */
+.extra{
+    width:85%;
+    margin:40px auto;
+    background: rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    backdrop-filter: blur(10px);
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    background:#0f172a;
+    padding:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+    font-weight:600;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>mechanical Engineering - Semester 1</h1>
+<h1> Mechanical Engineering - Semester 1</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        This semester introduces the fundamentals of mechanical engineering, including core concepts
+        in electrical systems, mechanics, mathematics, and environmental studies.
+    </p>
+</div>
+
+<!-- SUBJECTS -->
 <div class="card-container">
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem1&subject=BEE">
-Basic Electrical Engineering
+<a class="card" href="subject.php?branch=mechanical&semester=Sem1&subject=BEE">
+<span class="badge">Core</span>
+<h3>Basic Electrical Engineering</h3>
+<p>Introduction to electrical circuits, components, and basic analysis.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem1&subject=bme">
-Basic Mechanical Engineering
+<a class="card" href="subject.php?branch=mechanical&semester=Sem1&subject=bme">
+<span class="badge">Core</span>
+<h3>Basic Mechanical Engineering</h3>
+<p>Fundamentals of machines, thermodynamics, and mechanical systems.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem1&subject=maths">
-Maths
+<a class="card" href="subject.php?branch=mechanical&semester=Sem1&subject=maths">
+<span class="badge">Theory</span>
+<h3>Mathematics</h3>
+<p>Essential mathematical concepts for engineering applications.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem1&subject=es">
-Environmental Science
+<a class="card" href="subject.php?branch=mechanical&semester=Sem1&subject=es">
+<span class="badge">Theory</span>
+<h3>Environmental Science</h3>
+<p>Understanding environmental impact and sustainability in engineering.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem1&subject=Project">
-Project
+<a class="card" href="subject.php?branch=mechanical&semester=Sem1&subject=Project">
+<span class="badge">Practical</span>
+<h3>Project</h3>
+<p>Hands-on mini project to apply engineering fundamentals.</p>
 </a>
 
+</div>
 
+<!-- EXTRA -->
+<div class="extra">
+    <h3> Resources Available</h3>
+    <p>
+         Lecture Notes <br>
+         Assignments <br>
+         Previous Year Papers <br>
+         Lab Manuals <br>
+         Viva Preparation
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | Mechanical Engineering Portal <br>
+ Building Future Innovators
 </div>
 
 </body>

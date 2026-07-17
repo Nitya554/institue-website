@@ -1,0 +1,37 @@
+#include<stdio.h>
+#include<conio.h>
+
+int main()
+{
+	int coins[]={1,4,6},N=8,t1,t2,c[3][9],i,j;
+	for(i=0;i<3;i++)
+	{
+		for(j=0;j<N;j++)
+		{
+			c[0][i]=i;
+		}
+	}
+	
+	for(i=0;i<3;i++)
+	{
+		for(j=0;j<=N;j++)
+		{
+			t1=c[i-1][j];
+			t2=1+c[i][j-coins[i]];
+			if(t1>t2)
+			c[i][j]=t1;
+			else 
+		    c[i][j]=t2;
+		}
+	}
+	for(i=0;i<3;i++)
+	{
+		for(j=0;j<=N;j++)
+		{
+	printf("%d\n",c[i][j]);
+	return 1;
+        }
+    }
+
+}
+

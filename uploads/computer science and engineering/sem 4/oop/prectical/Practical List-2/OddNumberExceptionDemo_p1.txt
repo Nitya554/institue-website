@@ -1,0 +1,29 @@
+public class OddNumberExceptionDemo_p1 {
+
+    // Custom exception class
+    static class OddNumberException extends Exception {
+        public OddNumberException(String message) {
+            super(message);
+        }
+    }
+
+    // Method that checks if the number is odd
+    public static void checkEven(int number) throws OddNumberException {
+        if (number % 2 != 0) {
+            throw new OddNumberException("The number " + number + " is odd.");
+        }
+        System.out.println("The number " + number + " is even.");
+    }
+
+    public static void main(String[] args) {
+        int[] numbers = {2, 3, 4, 5, 6}; // Sample numbers to test
+
+        for (int number : numbers) {
+            try {
+                checkEven(number);
+            } catch (OddNumberException e) {
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+}

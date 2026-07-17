@@ -1,0 +1,43 @@
+import java.util.Scanner;
+
+public class SmallestIntegerFinder_p13 {
+
+    // Recursive method to find the smallest integer in an array
+    public static int findSmallest(int[] array, int index) {
+        // Base case: if we reach the last element, return it
+        if (index == array.length - 1) {
+            return array[index];
+        }
+
+        // Recursive case: find the smallest in the rest of the array
+        int smallestInRest = findSmallest(array, index + 1);
+
+        // Return the minimum between the current element and the smallest in the rest
+        return Math.min(array[index], smallestInRest);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Prompt user for the number of elements in the array
+        System.out.print("Enter the number of integers: ");
+        int n = scanner.nextInt();
+
+        // Create an array to hold the integers
+        int[] numbers = new int[n];
+
+        // Prompt user to enter the integers
+        System.out.println("Enter " + n + " integers:");
+        for (int i = 0; i < n; i++) {
+            numbers[i] = scanner.nextInt();
+        }
+
+        // Find the smallest integer using the recursive method
+        int smallest = findSmallest(numbers, 0);
+
+        // Display the smallest integer
+        System.out.println("The smallest integer in the array is: " + smallest);
+
+        scanner.close();
+    }
+}

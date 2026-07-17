@@ -1,0 +1,14 @@
+public class StringBuilderExample_p8-2 {
+    public static void main(String[] args) {
+        // Create a StringBuilder object
+        StringBuilder sb = new StringBuilder("Hello");
+
+        // Append a string
+        sb.append(" World");
+        System.out.println("After append: " + sb); // Output: Hello World
+
+        // Reverse the string
+        sb.reverse();
+        System.out.println("After reverse: " + sb); // Output: dlroW olleH
+    }
+}

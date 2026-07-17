@@ -1,0 +1,48 @@
+<html>
+<head>
+    <title>Simple Tooltip Example</title>
+
+    <style>
+    
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            color: blue;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 140px;
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 5px;
+            border-radius: 5px;
+
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+   
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Tooltip Example</h2>
+
+    <p>
+        Hover over this 
+        <span class="tooltip">text
+            <span class="tooltiptext">This is a tooltip</span>
+        </span>
+    </p>
+
+</body>
+</html>

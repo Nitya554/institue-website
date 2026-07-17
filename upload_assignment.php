@@ -35,7 +35,7 @@ if(isset($_POST['upload']))
 }
 
 body{
-    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    background:linear-gradient(135deg,#151e56,#164782);
     display:flex;
     justify-content:center;
     align-items:center;

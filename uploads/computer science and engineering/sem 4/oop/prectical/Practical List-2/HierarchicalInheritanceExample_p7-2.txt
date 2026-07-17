@@ -1,0 +1,32 @@
+// Base class
+class Animal {
+    public void eat() {
+        System.out.println("Animal eats");
+    }
+}
+
+// Derived class 1
+class Dog extends Animal {
+    public void bark() {
+        System.out.println("Dog barks");
+    }
+}
+
+// Derived class 2
+class Cat extends Animal {
+    public void meow() {
+        System.out.println("Cat meows");
+    }
+}
+
+public class HierarchicalInheritanceExample_p7-2 {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.eat(); // Inherited from Animal
+        dog.bark(); // Defined in Dog
+
+        Cat cat = new Cat();
+        cat.eat(); // Inherited from Animal
+        cat.meow(); // Defined in Cat
+    }
+}

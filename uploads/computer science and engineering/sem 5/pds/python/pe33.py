@@ -1,0 +1,16 @@
+import pandas as pd
+from datetime import datetime, date, time
+a = pd.Timestamp('2012-01-15')
+b = pd.Timestamp('2012-01-15 21:20:00')
+c = pd.Timestamp.now()
+d = date.today()
+e = pd.Timestamp.today().date()
+f = datetime.now().time()
+g = pd.Timestamp.now().time() 
+print("a) Date time object for Jan 15 2012:", a)
+print("b) Specific date and time of 9:20 pm:", b)
+print("c) Local date and time:", c)
+print("d) A date without time:", d)
+print("e) Current date:", e)
+print("f) Time from a datetime:", f)
+print("g) Current local time:", g)

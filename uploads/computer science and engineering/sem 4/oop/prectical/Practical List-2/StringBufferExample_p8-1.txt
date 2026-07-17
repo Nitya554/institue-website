@@ -1,0 +1,14 @@
+public class StringBufferExample_p8-1 {
+    public static void main(String[] args) {
+        // Create a StringBuffer object
+        StringBuffer sb = new StringBuffer("Hello");
+
+        // Append a string
+        sb.append(" World");
+        System.out.println("After append: " + sb); // Output: Hello World
+
+        // Insert a string at a specific index
+        sb.insert(5, ",");
+        System.out.println("After insert: " + sb); // Output: Hello, World
+    }
+}

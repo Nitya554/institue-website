@@ -1,0 +1,47 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class UniqueWordsFromFile_p9 {
+    public static void main(String[] args) {
+        // Check if a file name is provided as a command-line argument
+        if (args.length < 1) {
+            System.out.println("Please provide the file name as a command-line argument.");
+            return;
+        }
+
+        String fileName = args[0];
+        Set<String> uniqueWords = new HashSet<>();
+
+        // Read words from the file
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                // Split the line into words and add them to the set
+                String[] words = line.split("\\W+"); // Split by non-word characters
+                for (String word : words) {
+                    if (!word.isEmpty()) {
+                        uniqueWords.add(word.toLowerCase()); // Convert to lowercase to avoid case sensitivity
+                    }
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading the file: " + e.getMessage());
+            return;
+        }
+
+        // Use a TreeSet to sort the unique words in descending order
+        TreeSet<String> sortedWords = new TreeSet<>(uniqueWords);
+        // Reverse the order for descending
+        Set<String> descendingWords = sortedWords.descendingSet();
+
+        // Display the unique words in descending order
+        System.out.println("Unique words in descending order:");
+        for (String word : descendingWords) {
+            System.out.println(word);
+        }
+    }
+}

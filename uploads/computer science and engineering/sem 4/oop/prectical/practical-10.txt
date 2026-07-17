@@ -1,0 +1,62 @@
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
+import javafx.stage.Stage;
+
+import java.io.File;
+
+public class MediaPlayerExample extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+        // Create buttons for audio and video
+        Button playAudioButton = new Button("Play Audio");
+        Button playVideoButton = new Button("Play Video");
+
+        // Set up audio playback
+        playAudioButton.setOnAction(e -> playAudio("audio.mp3"));
+
+        // Set up video playback
+        playVideoButton.setOnAction(e -> playVideo("video.mp4"));
+
+        // Create a layout and add buttons
+        VBox layout = new VBox(10);
+        layout.getChildren().addAll(playAudioButton, playVideoButton);
+
+        // Create a scene and set it on the stage
+        Scene scene = new Scene(layout, 300, 200);
+        primaryStage.setTitle("Audio and Video Player");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    // Method to play audio
+    private void playAudio(String filePath) {
+        Media media = new Media(new File(filePath).toURI().toString());
+        MediaPlayer mediaPlayer = new MediaPlayer(media);
+        mediaPlayer.play();
+    }
+
+    // Method to play video
+    private void playVideo(String filePath) {
+        Media media = new Media(new File(filePath).toURI().toString());
+        MediaPlayer mediaPlayer = new MediaPlayer(media);
+        MediaView mediaView = new MediaView(mediaPlayer);
+
+        // Create a new stage for the video
+        Stage videoStage = new Stage();
+        videoStage.setTitle("Video Player");
+        videoStage.setScene(new Scene(new VBox(mediaView), 640, 480));
+        videoStage.show();
+
+        mediaPlayer.play();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}

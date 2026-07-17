@@ -1,0 +1,44 @@
+// Base class
+class Animal {
+    // Final variable
+    final String species;
+
+    // Constructor
+    public Animal(String species) {
+        this.species = species; // Using 'this' to refer to the instance variable
+    }
+
+    // Method to display species
+    public void displaySpecies() {
+        System.out.println("Species: " + species);
+    }
+}
+
+// Derived class
+class Dog extends Animal {
+    // Final method
+    public final void bark() {
+        System.out.println("Dog barks");
+    }
+
+    // Constructor
+    public Dog(String species) {
+        super(species); // Using 'super' to call the constructor of the base class
+    }
+
+    // Method to demonstrate 'this'
+    public void displayInfo() {
+        this.displaySpecies(); // Using 'this' to call the method of the base class
+        this.bark(); // Using 'this' to call the method of the current class
+    }
+}
+
+public class KeywordDemo_p11 {
+    public static void main(String[] args) {
+        Dog dog = new Dog("Canine");
+        dog.displayInfo(); // Display species and bark
+
+        // Trying to modify the final variable (uncommenting the line below will cause a compilation error)
+        // dog.species = "Feline"; // Error: cannot assign a value to final variable species
+    }
+}

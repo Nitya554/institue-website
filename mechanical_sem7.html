@@ -1,41 +1,176 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>mechanical Sem 7</title>
-<link rel="stylesheet" href="style.css">
+<title>Mechanical Engineering - Semester 7</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+    font-weight:600;
+}
+
+/* INFO */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    color:#cbd5f5;
+}
+
+/* GRID */
+.card-container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#1e3c72;
+    padding:22px;
+    border-radius:16px;
+    text-decoration:none;
+    box-shadow:0 12px 25px rgba(0,0,0,0.35);
+    transition:0.3s ease;
+    position:relative;
+}
+
+.card h3{
+    margin:0 0 10px;
+    font-size:18px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+}
+
+/* BADGE */
+.badge{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:#2563eb;
+    color:white;
+    font-size:11px;
+    padding:5px 12px;
+    border-radius:20px;
+}
+
+/* EXTRA */
+.extra{
+    width:85%;
+    margin:40px auto;
+    background: rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    backdrop-filter: blur(10px);
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    background:#0f172a;
+    padding:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+    font-weight:600;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>mechanical Engineering - Semester 7</h1>
+<h1> Mechanical Engineering - Semester 7</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        This semester focuses on advanced mechanical engineering concepts including 
+        system optimization, manufacturing automation, machine design, and energy systems.
+    </p>
+</div>
+
+<!-- SUBJECTS -->
 <div class="card-container">
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem7&subject=OR">
-Operation Research
+<a class="card" href="subject.php?branch=mechanical&semester=Sem7&subject=OR">
+<span class="badge">Analytical</span>
+<h3>Operation Research</h3>
+<p>Optimization techniques for industrial and engineering decision-making.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem7&subject=CAM">
-Computer Aided Manufacturing
+<a class="card" href="subject.php?branch=mechanical&semester=Sem7&subject=CAM">
+<span class="badge">Core</span>
+<h3>Computer Aided Manufacturing</h3>
+<p>Advanced manufacturing systems and CNC automation.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem7&subject=MD">
-Machine Design
+<a class="card" href="subject.php?branch=mechanical&semester=Sem7&subject=MD">
+<span class="badge">Design</span>
+<h3>Machine Design</h3>
+<p>Design and analysis of machine components and systems.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem7&subject=PPE">
-Power Plant Engineering
+<a class="card" href="subject.php?branch=mechanical&semester=Sem7&subject=PPE">
+<span class="badge">Core</span>
+<h3>Power Plant Engineering</h3>
+<p>Study of power generation systems and energy technologies.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem7&subject=Project">
-Project
+<a class="card" href="subject.php?branch=mechanical&semester=Sem7&subject=Project">
+<span class="badge">Practical</span>
+<h3>Project</h3>
+<p>Final year project applying advanced engineering concepts.</p>
 </a>
 
+</div>
 
+<!-- EXTRA -->
+<div class="extra">
+    <h3> Resources Available</h3>
+    <p>
+         Lecture Notes <br>
+         Assignments <br>
+         Previous Year Papers <br>
+         Lab Manuals <br>
+         Viva Preparation
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | Mechanical Engineering Portal <br>
+    Engineering Innovation for Tomorrow
 </div>
 
 </body>

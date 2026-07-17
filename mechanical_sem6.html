@@ -1,41 +1,176 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>mechanical Sem 6</title>
-<link rel="stylesheet" href="style.css">
+<title>Mechanical Engineering - Semester 6</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+    font-weight:600;
+}
+
+/* INFO */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    color:#cbd5f5;
+}
+
+/* GRID */
+.card-container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#1e3c72;
+    padding:22px;
+    border-radius:16px;
+    text-decoration:none;
+    box-shadow:0 12px 25px rgba(0,0,0,0.35);
+    transition:0.3s ease;
+    position:relative;
+}
+
+.card h3{
+    margin:0 0 10px;
+    font-size:18px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+}
+
+/* BADGE */
+.badge{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:#2563eb;
+    color:white;
+    font-size:11px;
+    padding:5px 12px;
+    border-radius:20px;
+}
+
+/* EXTRA */
+.extra{
+    width:85%;
+    margin:40px auto;
+    background: rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    backdrop-filter: blur(10px);
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    background:#0f172a;
+    padding:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+    font-weight:600;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>mechanical Engineering - Semester 6</h1>
+<h1> Mechanical Engineering - Semester 6</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        This semester focuses on thermal systems, modern industrial technologies,
+        and computer-aided engineering tools used in advanced manufacturing.
+    </p>
+</div>
+
+<!-- SUBJECTS -->
 <div class="card-container">
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem6&subject=AT">
-Applied Thermodynamics
+<a class="card" href="subject.php?branch=mechanical&semester=Sem6&subject=AT">
+<span class="badge">Core</span>
+<h3>Applied Thermodynamics</h3>
+<p>Study energy systems, engines, and thermodynamic applications.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem6&subject=industry">
-Industry 4.0 (Open Elective -II)
+<a class="card" href="subject.php?branch=mechanical&semester=Sem6&subject=industry">
+<span class="badge">Elective</span>
+<h3>Industry 4.0</h3>
+<p>Introduction to smart manufacturing, IoT, and automation.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem6&subject=CAD">
-Computer Aided Design (Professional Elective - I)
+<a class="card" href="subject.php?branch=mechanical&semester=Sem6&subject=CAD">
+<span class="badge">Professional</span>
+<h3>Computer Aided Design</h3>
+<p>Design and modeling using modern CAD software tools.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem6&subject=CAM">
-Computer Aided Manufacturing (Professional Elective - II)
+<a class="card" href="subject.php?branch=mechanical&semester=Sem6&subject=CAM">
+<span class="badge">Professional</span>
+<h3>Computer Aided Manufacturing</h3>
+<p>Automated manufacturing processes and CNC programming.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=mechanical&semester=Sem6&subject=Project">
-Project
+<a class="card" href="subject.php?branch=mechanical&semester=Sem6&subject=Project">
+<span class="badge">Practical</span>
+<h3>Project</h3>
+<p>Hands-on project applying industrial and design concepts.</p>
 </a>
 
+</div>
 
+<!-- EXTRA -->
+<div class="extra">
+    <h3> Resources Available</h3>
+    <p>
+         Lecture Notes <br>
+         Assignments <br>
+         Previous Year Papers <br>
+         Lab Manuals <br>
+         Viva Preparation
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | Mechanical Engineering Portal <br>
+     Innovating the Future of Engineering
 </div>
 
 </body>

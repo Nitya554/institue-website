@@ -1,0 +1,28 @@
+import matplotlib.pyplot as plt
+age = [34, 40, 37, 30, 44, 36, 32, 26, 32, 36]
+income = [350, 450, 169, 189, 183, 80, 166, 120, 75, 40]
+sales = [123, 114, 135, 139, 117, 121, 133, 140, 133, 133]
+plt.figure(figsize=(8, 6))
+plt.hist(age, bins=5, edgecolor='black', alpha=0.7)
+plt.title('Distribution of Age')
+plt.xlabel('Age (Years)')
+plt.ylabel('Frequency')
+plt.grid(axis='y', alpha=0.75)
+plt.tight_layout()
+plt.show()
+plt.figure(figsize=(8, 6))
+plt.hist(income, bins=5, color='orange', edgecolor='black', alpha=0.7)
+plt.title('Distribution of Income')
+plt.xlabel('Income ($)')
+plt.ylabel('Frequency')
+plt.grid(axis='y', alpha=0.75)
+plt.tight_layout()
+plt.show()
+plt.figure(figsize=(8, 6))
+plt.hist(sales, bins=5, color='green', edgecolor='black', alpha=0.7)
+plt.title('Distribution of Sales')
+plt.xlabel('Sales')
+plt.ylabel('Frequency')
+plt.grid(axis='y', alpha=0.75)
+plt.tight_layout()
+plt.show()

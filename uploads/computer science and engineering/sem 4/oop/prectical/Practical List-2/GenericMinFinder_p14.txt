@@ -1,0 +1,48 @@
+public class GenericMinFinder_p14 {
+
+    // Generic method to find the minimum element in a 2D array
+    public static <T extends Comparable<T>> T findMinimum(T[][] array) {
+        if (array == null || array.length == 0 || array[0].length == 0) {
+            throw new IllegalArgumentException("Array must not be null or empty");
+        }
+
+        T min = array[0][0]; // Initialize min with the first element
+
+        // Iterate through the 2D array to find the minimum
+        for (T[] row : array) {
+            for (T element : row) {
+                if (element.compareTo(min) < 0) {
+                    min = element; // Update min if a smaller element is found
+                }
+            }
+        }
+
+        return min; // Return the minimum element found
+    }
+
+    public static void main(String[] args) {
+        // Example with Integer array
+        Integer[][] intArray = {
+            {3, 5, 1},
+            {8, 2, 7},
+            {4, 6, 9}
+        };
+        System.out.println("Minimum in Integer array: " + findMinimum(intArray));
+
+        // Example with Double array
+        Double[][] doubleArray = {
+            {3.5, 5.1, 1.2},
+            {8.3, 2.4, 7.6},
+            {4.8, 6.9, 9.0}
+        };
+        System.out.println("Minimum in Double array: " + findMinimum(doubleArray));
+
+        // Example with Float array
+        Float[][] floatArray = {
+            {3.5f, 5.1f, 1.2f},
+            {8.3f, 2.4f, 7.6f},
+            {4.8f, 6.9f, 9.0f}
+        };
+        System.out.println("Minimum in Float array: " + findMinimum(floatArray));
+    }
+}

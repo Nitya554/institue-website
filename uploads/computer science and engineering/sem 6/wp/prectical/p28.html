@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>List Styling and Pseudo Elements</title>
+
+    <style>
+        ul {
+            list-style-type: none;
+            width: 200px;
+            padding: 0;
+        }
+
+        li {
+            background-color: lightgray;
+            padding: 10px;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        li:hover {
+            background-color: blue;
+            color: white;
+        }
+
+        li:active {
+            background-color: green;
+            color: white;
+        }
+
+        p::before {
+            content: "★ ";
+            color: red;
+        }
+
+        p::after {
+            content: " ✔";
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Styled List Example</h2>
+
+    <ul>
+        <li>Home</li>
+        <li>About</li>
+        <li>Contact</li>
+    </ul>
+
+    <h2>Pseudo Element Example</h2>
+
+    <p>This is a paragraph</p>
+
+</body>
+</html>

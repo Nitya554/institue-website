@@ -1,0 +1,98 @@
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial;
+        }
+
+        fieldset {
+            background-color: #f5f1c8;   /* light yellow background */
+            border: 2px solid red;
+            border-radius: 15px;
+            width: 600px;
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<form>
+
+    <!-- Personal Details -->
+    <fieldset>
+        <legend>Personal Details</legend>
+
+        Name:<input type="text" placeholder="Enter your Name"><br><br>
+
+        Age:<input type="number" placeholder="Enter your Age"><br><br>
+
+        Password:<input type="password"><br><br>
+
+        Date of Birth (DOB):<input type="date"><br><br>
+
+        Gender:<input type="radio" name="g">&nbsp;Male
+        <input type="radio" name="g">&nbsp;Female
+        <input type="radio" name="g">&nbsp;Others
+        <br><br>
+
+        Category:
+        <select>
+            <option>Select your Category</option>
+            <option>General</option>
+            <option>OBC</option>
+            <option>SC</option>
+            <option>ST</option>
+        </select>
+        <br><br>
+
+        Select Your Colour:
+        <input type="color"><br><br>
+
+        Select Your Range :
+        <input type="range">
+    </fieldset>
+
+    <!-- Educational Details -->
+    <fieldset>
+        <legend>Educational Details</legend>
+
+        Month of Admission:
+        <input type="month"><br><br>
+
+        Year of 10th Passed:
+        <input type="number" placeholder="Enter Year"><br><br>
+
+        Branch:
+        <select>
+            <option>Select your Branch</option>
+            <option>Computer</option>
+            <option>IT</option>
+            <option>Mechanical</option>
+            <option>Electrical</option>
+            <option>Civil</option>
+        </select>
+        <br><br>
+
+        Qualification :
+        <input type="radio" name="q">&nbsp;10th
+        <input type="radio" name="q">&nbsp;12th
+        <input type="radio" name="q">&nbsp;Diploma
+        <input type="radio" name="q">&nbsp;B.Tech
+    </fieldset>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+
+</form>
+
+</body>
+</html>

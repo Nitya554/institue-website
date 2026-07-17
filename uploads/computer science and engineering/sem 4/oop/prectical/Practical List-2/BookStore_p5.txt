@@ -1,0 +1,85 @@
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Scanner;
+
+class Book {
+    // Data members
+    private String bookName;
+    private String authorName;
+    private int quantity;
+    private double price;
+
+    // Constructor
+    public Book(String bookName, String authorName, int quantity, double price) {
+        this.bookName = bookName;
+        this.authorName = authorName;
+        this.quantity = quantity;
+        this.price = price;
+    }
+
+    // Destructor (not applicable in Java, but we can simulate cleanup if needed)
+    public void cleanup() {
+        // Simulate cleanup if necessary
+        System.out.println("Cleaning up resources for book: " + bookName);
+    }
+
+    // Method to get the data
+    public static Book getData(Scanner scanner) {
+        System.out.print("Enter book name: ");
+        String bookName = scanner.nextLine();
+        System.out.print("Enter author name: ");
+        String authorName = scanner.nextLine();
+        System.out.print("Enter quantity: ");
+        int quantity = scanner.nextInt();
+        System.out.print("Enter price: ");
+        double price = scanner.nextDouble();
+        scanner.nextLine(); // Consume the newline character
+
+        return new Book(bookName, authorName, quantity, price);
+    }
+
+    // Method to display the data
+    public void displayData() {
+        System.out.printf("Book Name: %s, Author Name: %s, Quantity: %d, Price: %.2f, Total Price: %.2f%n",
+                bookName, authorName, quantity, price, getTotalPrice());
+    }
+
+    // Method to find total price
+    public double getTotalPrice() {
+        return quantity * price;
+    }
+
+    // Getter for total price (for sorting)
+    public double getTotalPriceForSorting() {
+        return getTotalPrice();
+    }
+}
+
+public class BookStore_p5 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Book[] books = new Book[10];
+
+        // Read data for 10 books
+        for (int i = 0; i < 10; i++) {
+            System.out.println("Enter details for book " + (i + 1) + ":");
+            books[i] = Book.getData(scanner);
+        }
+
+        // Sort books according to total price
+        Arrays.sort(books, Comparator.comparingDouble(Book::getTotalPriceForSorting));
+
+        // Display the data
+        System.out.println("\nBooks sorted by total price:");
+        for (Book book : books) {
+            book.displayData();
+        }
+
+        // Cleanup (simulating destructor)
+        for (Book book : books) {
+            book.cleanup();
+        }
+
+        scanner.close();
+    }
+}

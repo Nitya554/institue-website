@@ -1,0 +1,51 @@
+// Class that extends Thread
+class MyThread extends Thread {
+    @Override
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Thread using Thread class: " + i);
+            try {
+                Thread.sleep(500); // Sleep for 500 milliseconds
+            } catch (InterruptedException e) {
+                System.err.println("Thread interrupted: " + e.getMessage());
+            }
+        }
+    }
+}
+
+// Class that implements Runnable
+class MyRunnable implements Runnable {
+    @Override
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Thread using Runnable interface: " + i);
+            try {
+                Thread.sleep(500); // Sleep for 500 milliseconds
+            } catch (InterruptedException e) {
+                System.err.println("Thread interrupted: " + e.getMessage());
+            }
+        }
+    }
+}
+
+public class ThreadExample_p15 {
+    public static void main(String[] args) {
+        // Creating and starting a thread using the Thread class
+        MyThread thread1 = new MyThread();
+        thread1.start();
+
+        // Creating and starting a thread using the Runnable interface
+        Thread thread2 = new Thread(new MyRunnable());
+        thread2.start();
+
+        // Main thread output
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Main thread: " + i);
+            try {
+                Thread.sleep(500); // Sleep for 500 milliseconds
+            } catch (InterruptedException e) {
+                System.err.println("Main thread interrupted: " + e.getMessage());
+            }
+        }
+    }
+}

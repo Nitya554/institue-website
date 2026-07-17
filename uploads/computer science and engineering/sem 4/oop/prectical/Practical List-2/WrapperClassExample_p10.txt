@@ -1,0 +1,32 @@
+import java.util.ArrayList;
+
+public class WrapperClassExample_p10 {
+    public static void main(String[] args) {
+        // Using wrapper classes
+        Integer intObj = Integer.valueOf(10); // Creating an Integer object
+        Double doubleObj = Double.valueOf(20.5); // Creating a Double object
+        Boolean boolObj = Boolean.valueOf(true); // Creating a Boolean object
+
+        // Displaying the values
+        System.out.println("Integer Object: " + intObj);
+        System.out.println("Double Object: " + doubleObj);
+        System.out.println("Boolean Object: " + boolObj);
+
+        // Autoboxing: converting primitive to wrapper class
+        int primitiveInt = 30;
+        Integer autoBoxedInt = primitiveInt; // Autoboxing
+        System.out.println("Autoboxed Integer: " + autoBoxedInt);
+
+        // Unboxing: converting wrapper class to primitive
+        Integer wrappedInt = Integer.valueOf(40);
+        int unboxedInt = wrappedInt; // Unboxing
+        System.out.println("Unboxed Integer: " + unboxedInt);
+
+        // Using wrapper classes in a collection
+        ArrayList<Integer> intList = new ArrayList<>();
+        intList.add(intObj); // Adding Integer object to the list
+        intList.add(autoBoxedInt); // Adding autoboxed Integer
+
+        System.out.println("ArrayList of Integers: " + intList);
+    }
+}

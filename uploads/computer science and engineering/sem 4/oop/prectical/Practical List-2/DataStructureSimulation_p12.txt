@@ -1,0 +1,44 @@
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Stack;
+import java.util.Queue;
+
+public class DataStructureSimulation_p12 {
+    public static void main(String[] args) {
+        // Simulating a List
+        List<String> list = new ArrayList<>();
+        list.add("Apple");
+        list.add("Banana");
+        list.add("Cherry");
+        System.out.println("List: " + list);
+
+        // Removing an element from the list
+        list.remove("Banana");
+        System.out.println("List after removing Banana: " + list);
+
+        // Simulating a Stack
+        Stack<String> stack = new Stack<>();
+        stack.push("First");
+        stack.push("Second");
+        stack.push("Third");
+        System.out.println("Stack: " + stack);
+
+        // Popping an element from the stack
+        String poppedElement = stack.pop();
+        System.out.println("Popped from stack: " + poppedElement);
+        System.out.println("Stack after pop: " + stack);
+
+        // Simulating a Queue
+        Queue<String> queue = new LinkedList<>();
+        queue.offer("One");
+        queue.offer("Two");
+        queue.offer("Three");
+        System.out.println("Queue: " + queue);
+
+        // Polling an element from the queue
+        String polledElement = queue.poll();
+        System.out.println("Polled from queue: " + polledElement);
+        System.out.println("Queue after poll: " + queue);
+    }
+}
