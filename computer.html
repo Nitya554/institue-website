@@ -2,12 +2,104 @@
 <html>
 <head>
 <title>Computer Engineering</title>
-<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+}
+
+/* INFO SECTION */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    line-height:1.6;
+    color:#dbeafe;
+}
+
+/* CONTAINER */
+.semester-container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap:20px;
+}
+
+/* CARD */
+.semester-container a{
+    display:block;
+    padding:25px;
+    border-radius:15px;
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+    text-align:center;
+}
+
+/* HOVER */
+.semester-container a:hover{
+    transform:translateY(-8px);
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+/* EXTRA INFO SECTION */
+.extra{
+    width:85%;
+    margin:40px auto;
+    background: rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    background:#0f172a;
+    padding:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>Computer Engineering</h1>
+<h1> Computer Engineering</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        Welcome to the Computer Engineering portal. Here you can access semester-wise study materials, notes, assignments, and resources to help you excel in your academic journey.
+    </p>
+</div>
+
+<!-- SEMESTERS -->
 <div class="semester-container">
 
 <a href="computer_sem1.html">Semester 1</a>
@@ -19,6 +111,24 @@
 <a href="computer_sem7.html">Semester 7</a>
 <a href="computer_sem8.html">Semester 8</a>
 
+</div>
+
+<!-- EXTRA INFO -->
+<div class="extra">
+    <h3>What You Will Find</h3>
+    <p>
+        Lecture Notes <br>
+        Previous Year Papers <br>
+        Assignments & Practical Files <br>
+        Study Materials & PDFs <br>
+        Important Announcements
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | All Rights Reserved <br>
+    Designed for Student Learning Portal
 </div>
 
 </body>
