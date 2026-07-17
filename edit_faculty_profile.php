@@ -59,54 +59,85 @@ $row=mysqli_fetch_assoc($result);
 <style>
 
 body{
-    font-family:Arial;
-    background:#f2f2f2;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    margin:0;
 }
 
+/* Card Container */
 .container{
-    width:450px;
-    margin:40px auto;
+    width:90%;
+    max-width:480px;
+    margin:50px auto;
     background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px gray;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
 }
 
+/* Title */
 h2{
     text-align:center;
-    color:blue;
+    color:#1e3c72;
+    margin-bottom:20px;
 }
 
-img{
+/* Profile Image */
+.profile-img{
+    display:block;
+    margin:0 auto 20px;
     width:120px;
     height:120px;
     border-radius:50%;
-    display:block;
-    margin:auto;
-    margin-bottom:20px;
-    border:3px solid blue;
+    border:4px solid #2563eb;
+    object-fit:cover;
 }
 
+/* Inputs */
 input{
     width:100%;
-    padding:10px;
+    padding:12px;
     margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    transition:0.3s;
 }
 
+/* Focus effect */
+input:focus{
+    border-color:#2563eb;
+    outline:none;
+    box-shadow:0 0 6px rgba(37,99,235,0.4);
+}
+
+/* File input */
+input[type="file"]{
+    border:none;
+}
+
+/* Label */
+label{
+    font-size:14px;
+    color:#555;
+}
+
+/* Button */
 button{
     width:100%;
     padding:12px;
-    background:blue;
+    background: linear-gradient(to right, #2563eb, #1e40af);
     color:white;
     border:none;
-    border-radius:5px;
+    border-radius:8px;
+    font-size:16px;
     cursor:pointer;
+    transition:0.3s;
 }
 
 button:hover{
-    background:darkblue;
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
 }
-
 </style>
 
 </head>
@@ -118,25 +149,15 @@ button:hover{
 <h2>Edit Faculty Profile</h2>
 
 <?php
-if($row['photo']=="")
-{
+$img = ($row['photo']=="") ? "images/user.png" : "images/".$row['photo'];
 ?>
-<img src="images/user.png">
-<?php
-}
-else
-{
-?>
-<img src="images/<?php echo $row['photo']; ?>">
-<?php
-}
-?>
+<img src="<?php echo $img; ?>" class="profile-img">
 
 <form method="post" enctype="multipart/form-data">
 
 <input type="text" name="faculty_name"
 value="<?php echo $row['faculty_name']; ?>"
-placeholder="Faculty Name" required>
+placeholder="Faculty Faculty Name" required>
 
 <input type="text" name="department"
 value="<?php echo $row['department']; ?>"

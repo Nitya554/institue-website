@@ -19,68 +19,99 @@ $row = mysqli_fetch_assoc($result);
 <style>
 
 body{
-font-family:Arial;
-background:#f2f2f2;
-margin:0;
-padding:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    margin:0;
 }
 
+/* Main Card */
 .container{
-width:500px;
-margin:40px auto;
-background:white;
-padding:25px;
-border-radius:10px;
-box-shadow:0px 0px 10px gray;
+    width:90%;
+    max-width:550px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
 }
 
+/* Profile Section */
 .profile{
-text-align:center;
+    text-align:center;
+    margin-bottom:20px;
 }
 
 .profile img{
-width:120px;
-height:120px;
-border-radius:50%;
-border:3px solid blue;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:4px solid #2563eb;
+    margin-bottom:10px;
 }
 
-h2{
-color:blue;
+.profile h2{
+    margin:5px 0;
+    color:#1e3c72;
 }
 
+/* Table */
 table{
-width:100%;
-margin-top:20px;
-border-collapse:collapse;
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
 }
 
 td{
-padding:12px;
-border-bottom:1px solid #ddd;
+    padding:12px;
+    border-bottom:1px solid #eee;
 }
 
+td:first-child{
+    font-weight:600;
+    color:#555;
+}
+
+/* Buttons Section */
 .button{
-margin-top:20px;
-text-align:center;
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
 }
 
 .button a{
-text-decoration:none;
+    text-decoration:none;
 }
 
+/* Buttons */
 .button button{
-padding:10px 20px;
-margin:8px;
-background:blue;
-color:white;
-border:none;
-border-radius:5px;
-cursor:pointer;
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+    color:white;
+    transition:0.3s;
 }
 
+/* Different Button Colors */
+.edit{
+    background:#2563eb;
+}
+
+.password{
+    background:#10b981;
+}
+
+.logout{
+    background:#ef4444;
+}
+
+/* Hover Effects */
 .button button:hover{
-background:#003399;
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
 }
 
 </style>
@@ -148,16 +179,15 @@ else
 <div class="button">
 
 <a href="edit_faculty_profile.php">
-<button>Edit Profile</button>
+<button class="edit">Edit Profile</button>
 </a>
 
 <a href="change_faculty_password.php">
-<button>Change Password</button>
+<button class="password">Change Password</button>
 </a>
 
-
 <a href="logout.php">
-<button>Logout</button>
+<button class="logout">Logout</button>
 </a>
 
 </div>

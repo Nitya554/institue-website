@@ -1,32 +1,149 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>electrical Sem 1</title>
-<link rel="stylesheet" href="style.css">
+<title>Electrical Sem 1</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+}
+
+/* INFO */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    color:#cbd5f5;
+}
+
+/* GRID */
+.card-container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#1e3c72;
+    padding:20px;
+    border-radius:15px;
+    text-decoration:none;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+    position:relative;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* BADGE */
+.badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#2563eb;
+    color:white;
+    font-size:12px;
+    padding:4px 10px;
+    border-radius:20px;
+}
+
+/* EXTRA */
+.extra{
+    width:80%;
+    margin:30px auto;
+    text-align:center;
+    background: rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    text-align:center;
+    padding:20px;
+    background:#0f172a;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>Electrical Engineering - Semester 1</h1>
+<h1> Electrical Engineering - Semester 4</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        This module covers engineering economics and power electronics concepts used in modern electrical systems.
+    </p>
+</div>
+
+<!-- SUBJECTS -->
 <div class="card-container">
 
-<a class="card"
-href="subject.php?branch=electrical&semester=Sem1&subject=EE">
-Economics for Engineers
+<a class="card" href="subject.php?branch=Electrical&semester=Sem1&subject=EE">
+<span class="badge">Theory</span>
+<h3>Economics for Engineers</h3>
+<p>Learn financial and economic decision-making in engineering.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=electrical&semester=Sem1&subject=PE">
-Power Electronics
+<a class="card" href="subject.php?branch=Electrical&semester=Sem1&subject=PE">
+<span class="badge">Core</span>
+<h3>Power Electronics</h3>
+<p>Study converters, inverters, and power control systems.</p>
 </a>
 
-
-
-<a class="card"
-href="subject.php?branch=electrical&semester=Sem1&subject=Project">
-Project
+<a class="card" href="subject.php?branch=Electrical&semester=Sem1&subject=Project">
+<span class="badge">Practical</span>
+<h3>Project</h3>
+<p>Apply engineering knowledge through practical implementation.</p>
 </a>
 
+</div>
+
+<!-- EXTRA -->
+<div class="extra">
+    <h3> Resources Available</h3>
+    <p>
+         Notes <br>
+         Assignments <br>
+         Previous Papers <br>
+         Practical Work
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | Electrical Engineering Portal <br>
+    Driving Innovation in Power Systems
 </div>
 
 </body>

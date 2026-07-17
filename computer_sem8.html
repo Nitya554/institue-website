@@ -2,39 +2,169 @@
 <html>
 <head>
 <title>Computer Sem 8</title>
-<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+}
+
+/* INFO */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    color:#cbd5f5;
+    line-height:1.6;
+}
+
+/* GRID */
+.card-container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#1e3c72;
+    padding:20px;
+    border-radius:15px;
+    text-decoration:none;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+    position:relative;
+}
+
+.card h3{
+    margin:0 0 10px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* BADGE */
+.badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#2563eb;
+    color:white;
+    font-size:12px;
+    padding:4px 10px;
+    border-radius:20px;
+}
+
+/* EXTRA */
+.extra{
+    width:85%;
+    margin:40px auto;
+    background: rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    background:#0f172a;
+    padding:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>Computer Engineering - Semester 8</h1>
+<h1> Computer Engineering - Semester 8</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        Final semester focuses on advanced technologies, mobile development, cloud computing, and industry-level project work to prepare you for your career.
+    </p>
+</div>
+
+<!-- SUBJECTS -->
 <div class="card-container">
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem8&subject=WDM">
-Web Data Management
+<a class="card" href="subject.php?branch=Computer&semester=Sem8&subject=WDM">
+<span class="badge">Core</span>
+<h3>Web Data Management</h3>
+<p>Learn handling and managing web-based databases and applications.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem8&subject=IOS">
-iOS Programming
+<a class="card" href="subject.php?branch=Computer&semester=Sem8&subject=IOS">
+<h3>iOS Development</h3>
+<p>Build applications for Apple devices using modern frameworks.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem8&subject=AP">
-Android Programming
+<a class="card" href="subject.php?branch=Computer&semester=Sem8&subject=AP">
+<h3>Android Programming</h3>
+<p>Develop Android apps with UI, database, and API integration.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem8&subject=CIS">
-Cloud Infrastructure and Services
+<a class="card" href="subject.php?branch=Computer&semester=Sem8&subject=CIS">
+<span class="badge">Trending</span>
+<h3>Cloud Infrastructure & Services</h3>
+<p>Understand cloud platforms, deployment, and scalable systems.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem8&subject=Project">
-Project
+<a class="card" href="subject.php?branch=Computer&semester=Sem8&subject=Project">
+<span class="badge">Final</span>
+<h3>Major Project</h3>
+<p>Build and present your final year project for industry readiness.</p>
 </a>
 
+</div>
+
+<!-- EXTRA -->
+<div class="extra">
+    <h3> Final Semester Resources</h3>
+    <p>
+         Project Guidelines <br>
+         Research Papers <br>
+         Internship Materials <br>
+         Viva Questions <br>
+         Placement Preparation Content
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | Final Year Portal <br>
+    Built for Future Engineers 
 </div>
 
 </body>

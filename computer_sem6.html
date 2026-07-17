@@ -2,39 +2,173 @@
 <html>
 <head>
 <title>Computer Sem 6</title>
-<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+}
+
+/* INFO */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    color:#cbd5f5;
+    line-height:1.6;
+}
+
+/* GRID */
+.card-container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#1e3c72;
+    padding:20px;
+    border-radius:15px;
+    text-decoration:none;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+    position:relative;
+}
+
+/* TITLE */
+.card h3{
+    margin:0 0 10px;
+}
+
+/* TEXT */
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+/* HOVER */
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* BADGE */
+.badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#2563eb;
+    color:white;
+    font-size:12px;
+    padding:4px 10px;
+    border-radius:20px;
+}
+
+/* EXTRA */
+.extra{
+    width:85%;
+    margin:40px auto;
+    background: rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    background:#0f172a;
+    padding:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>Computer Engineering - Semester 6</h1>
+<h1> Computer Engineering - Semester 6</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        Semester 6 introduces advanced system-level and security concepts, preparing you for real-world software development and research.
+    </p>
+</div>
+
+<!-- SUBJECT CARDS -->
 <div class="card-container">
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem 6&subject=System Software">
-System Software
+<a class="card" href="subject.php?branch=Computer&semester=Sem6&subject=SS">
+<span class="badge">Core</span>
+<h3>System Software</h3>
+<p>Learn compilers, assemblers, and system-level programming.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem 6&subject=Computer Network">
-Computer Network
+<a class="card" href="subject.php?branch=Computer&semester=Sem6&subject=CN">
+<span class="badge">Core</span>
+<h3>Computer Networks</h3>
+<p>Advanced networking concepts, protocols, and communication systems.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem 6&subject=CNS">
-CNS
+<a class="card" href="subject.php?branch=Computer&semester=Sem6&subject=CNS">
+<span class="badge">Important</span>
+<h3>Cryptography & Network Security</h3>
+<p>Learn encryption, security protocols, and cyber security basics.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem 6&subject=DAV">
-DAV
+<a class="card" href="subject.php?branch=Computer&semester=Sem6&subject=DAV">
+<h3>Data Analytics & Visualization</h3>
+<p>Analyze and visualize data using modern tools and techniques.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Computer&semester=Sem 6&subject=Project">
-Project
+<a class="card" href="subject.php?branch=Computer&semester=Sem6&subject=Project">
+<span class="badge">Practical</span>
+<h3>Project</h3>
+<p>Build real-world applications using your accumulated knowledge.</p>
 </a>
 
+</div>
+
+<!-- EXTRA INFO -->
+<div class="extra">
+    <h3> Available Resources</h3>
+    <p>
+         Lecture Notes <br>
+         Assignments <br>
+         Previous Papers <br>
+         Important Questions <br>
+         Study PDFs
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | Student Learning Portal <br>
+    Designed for Academic Excellence
 </div>
 
 </body>
