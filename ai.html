@@ -2,11 +2,70 @@
 <html>
 <head>
 <title>Artificial Intelligence</title>
-<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color:white;
+    text-align:center;
+}
+
+/* TITLE */
+h1{
+    margin-top:40px;
+    font-size:32px;
+}
+
+/* SUBTITLE */
+p{
+    color:#cbd5e1;
+    margin-bottom:30px;
+}
+
+/* CONTAINER */
+.semester-container{
+    width:90%;
+    max-width:800px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:20px;
+}
+
+/* CARD STYLE */
+.semester-container a{
+    background: rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    font-weight:500;
+    transition:0.3s;
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+/* HOVER EFFECT */
+.semester-container a:hover{
+    background:#2563eb;
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>Artificial Intelligence</h1>
+<h1>🤖 Artificial Intelligence</h1>
+
+<p>Select a semester to view study materials</p>
 
 <div class="semester-container">
 

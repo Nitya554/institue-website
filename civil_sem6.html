@@ -2,49 +2,179 @@
 <html>
 <head>
 <title>Civil Sem 6</title>
-<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    color:white;
+}
+
+/* HEADER */
+h1{
+    text-align:center;
+    margin-top:40px;
+}
+
+/* INFO */
+.info{
+    width:80%;
+    margin:20px auto;
+    text-align:center;
+    color:#cbd5f5;
+    line-height:1.6;
+}
+
+/* GRID */
+.card-container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#1e3c72;
+    padding:20px;
+    border-radius:15px;
+    text-decoration:none;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+    position:relative;
+}
+
+.card h3{
+    margin:0 0 10px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* BADGE */
+.badge{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#2563eb;
+    color:white;
+    font-size:12px;
+    padding:4px 10px;
+    border-radius:20px;
+}
+
+/* EXTRA */
+.extra{
+    width:85%;
+    margin:40px auto;
+    background: rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:50px;
+    background:#0f172a;
+    padding:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+
+.footer span{
+    color:#60a5fa;
+}
+
+</style>
+
 </head>
+
 <body>
 
 <h1>Civil Engineering - Semester 6</h1>
 
+<!-- INFO -->
+<div class="info">
+    <p>
+        Semester 6 covers advanced civil engineering topics including construction technology, transportation systems, structural design, and environmental engineering.
+    </p>
+</div>
+
+<!-- SUBJECTS -->
 <div class="card-container">
 
-<a class="card"
-href="subject.php?branch=Civil&semester=Sem6&subject=ACE">
-Advanced Construction And Equipments
+<a class="card" href="subject.php?branch=Civil&semester=Sem6&subject=ACE">
+<span class="badge">Core</span>
+<h3>Advanced Construction & Equipment</h3>
+<p>Learn modern construction techniques and machinery.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Civil&semester=Sem6&subject=AFM">
-Applied Fluid Mechanics
+<a class="card" href="subject.php?branch=Civil&semester=Sem6&subject=AFM">
+<h3>Applied Fluid Mechanics</h3>
+<p>Advanced study of fluid behavior in engineering systems.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Civil&semester=Sem6&subject=RBTE">
-Railway, Bridge And Tunnel Engineering
+<a class="card" href="subject.php?branch=Civil&semester=Sem6&subject=RBTE">
+<span class="badge">Important</span>
+<h3>Railway, Bridge & Tunnel Engineering</h3>
+<p>Design and construction of transportation infrastructure.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Civil&semester=Sem6&subject=WWW">
-Water & Waste Water Engineering
+<a class="card" href="subject.php?branch=Civil&semester=Sem6&subject=WWW">
+<h3>Water & Wastewater Engineering</h3>
+<p>Study water supply, treatment, and waste management systems.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Civil&semester=Sem6&subject=ESD">
-Elementary Structural Design
+<a class="card" href="subject.php?branch=Civil&semester=Sem6&subject=ESD">
+<h3>Elementary Structural Design</h3>
+<p>Basic concepts of structural design and analysis.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Civil&semester=Sem6&subject=UTS">
-Urban Transportation System
+<a class="card" href="subject.php?branch=Civil&semester=Sem6&subject=UTS">
+<h3>Urban Transportation Systems</h3>
+<p>Planning and management of urban transport networks.</p>
 </a>
 
-<a class="card"
-href="subject.php?branch=Civil&semester=Sem6&subject=Project">
-Project
+<a class="card" href="subject.php?branch=Civil&semester=Sem6&subject=Project">
+<span class="badge">Practical</span>
+<h3>Project</h3>
+<p>Apply engineering knowledge in practical projects.</p>
 </a>
 
+</div>
+
+<!-- EXTRA -->
+<div class="extra">
+    <h3> Study Resources Available</h3>
+    <p>
+         Lecture Notes <br>
+         Assignments <br>
+         Previous Year Papers <br>
+         Design Sheets <br>
+         Viva Questions
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 <span>Brainwave Institute</span> | Civil Engineering Portal <br>
+    Building Tomorrow’s Infrastructure 
 </div>
 
 </body>

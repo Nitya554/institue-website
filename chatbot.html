@@ -1,29 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Brainwave Institute Chatbot</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style.css">
+<title>Brainwave AI Assistant</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
+
+<div class="chat-wrapper">
+
     <div class="chat-container">
-        <header>
-            <h2>Brainwave Assistant</h2>
-        </header>
-        
+
+        <!-- Header -->
+       <header>
+    <h2>🤖 Brainwave AI</h2>
+    <p>Smart Help for Students</p>
+</header>
+
+        <!-- Chat Box -->
         <div class="chat-box" id="chat-box">
-            <div class="bot-message">Hi! I’m the Brainwave Assistant. How can I help you today?</div>
+            <div class="message bot">
+                Hello 👋<br>
+                I’m your Brainwave Assistant. Ask me anything about study material, attendance, or notices.
+            </div>
         </div>
-        
+
+        <!-- Input -->
         <div class="input-area">
             <input type="text" id="user-input" placeholder="Type your message..." />
-            <button id="send-btn">Send</button>
+            <button id="send-btn">➤</button>
         </div>
+
     </div>
-    
-    <script src="script.js"></script>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
