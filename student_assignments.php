@@ -2,16 +2,39 @@
 session_start();
 include("db.php");
 
+/* CHECK SESSION */
+if(!isset($_SESSION['user'])){
+    die("Please login first.");
+}
+
 $enrollment = $_SESSION['user'];
 
+/* GET STUDENT DATA */
 $student = mysqli_query($conn,"SELECT * FROM students WHERE enrollment_no='$enrollment'");
-$s = mysqli_fetch_assoc($student);
 
-$branch = $s['branch'];
-$semester = $s['semester'];
+if(mysqli_num_rows($student) > 0){
 
-$result = mysqli_query($conn,"SELECT * FROM assignments
+    $s = mysqli_fetch_assoc($student);
+
+    $branch = $s['branch'];
+    $semester = $s['semester'];
+
+}else{
+    die("Student not found.");
+}
+
+/* CHECK IF VALUES ARE EMPTY */
+if(empty($branch) || empty($semester)){
+    die("Branch or Semester not set. Contact admin.");
+}
+
+/* GET ASSIGNMENTS */
+$result = mysqli_query($conn,"SELECT * FROM assignments 
 WHERE branch='$branch' AND semester='$semester'");
+
+if(!$result){
+    die("Query Error: " . mysqli_error($conn));
+}
 ?>
 
 <!DOCTYPE html>
@@ -30,17 +53,16 @@ body{
     margin:0;
     font-family:'Poppins', sans-serif;
     background: linear-gradient(135deg, #a9bdf0, #1e3c72);
-    color:#333;
 }
 
-/* MAIN WRAPPER */
+/* WRAPPER */
 .wrapper{
     width:90%;
     max-width:1000px;
     margin:50px auto;
 }
 
-/* HEADER CARD */
+/* HEADER */
 .header{
     background: rgba(255,255,255,0.1);
     backdrop-filter: blur(12px);
@@ -49,20 +71,9 @@ body{
     color:white;
     text-align:center;
     margin-bottom:25px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.3);
 }
 
-.header h2{
-    margin:0;
-    font-weight:600;
-}
-
-.header p{
-    margin-top:5px;
-    opacity:0.9;
-}
-
-/* TABLE CARD */
+/* CARD */
 .card{
     background:white;
     border-radius:20px;
@@ -76,69 +87,36 @@ table{
     border-collapse:collapse;
 }
 
-/* HEAD */
 th{
     background:#1e3c72;
     color:white;
-    padding:14px;
-    font-weight:500;
+    padding:12px;
 }
 
-/* BODY */
 td{
-    padding:14px;
+    padding:12px;
     text-align:center;
     border-bottom:1px solid #eee;
 }
 
-/* HOVER */
 tr:hover{
     background:#f1f5ff;
-    transition:0.3s;
 }
 
-/* DOWNLOAD BUTTON */
+/* BUTTON */
 .download{
     background: linear-gradient(to right, #2563eb, #1e40af);
     color:white;
-    padding:8px 16px;
+    padding:8px 15px;
     border-radius:8px;
     text-decoration:none;
-    font-size:14px;
-    display:inline-block;
-    transition:0.3s;
 }
 
-.download:hover{
-    transform:translateY(-2px);
-    box-shadow:0 5px 15px rgba(0,0,0,0.3);
-}
-
-/* EMPTY STATE */
+/* EMPTY */
 .empty{
     text-align:center;
     padding:30px;
-    color:#777;
-    font-weight:500;
-}
-
-/* FOOTER BUTTON */
-.footer{
-    text-align:center;
-    margin-top:20px;
-}
-
-.footer a{
-    text-decoration:none;
-    background:#10b981;
-    color:white;
-    padding:10px 18px;
-    border-radius:8px;
-    transition:0.3s;
-}
-
-.footer a:hover{
-    background:#059669;
+    color:red;
 }
 
 </style>
@@ -149,13 +127,11 @@ tr:hover{
 
 <div class="wrapper">
 
-<!-- HEADER -->
 <div class="header">
     <h2><i class="fas fa-file-alt"></i> My Assignments</h2>
     <p><?php echo $branch; ?> • Semester <?php echo $semester; ?></p>
 </div>
 
-<!-- TABLE -->
 <div class="card">
 
 <table>
@@ -167,9 +143,10 @@ tr:hover{
 <th>Download</th>
 </tr>
 
-<?php 
+<?php
 if(mysqli_num_rows($result) > 0){
-while($row=mysqli_fetch_assoc($result)){ 
+
+    while($row = mysqli_fetch_assoc($result)){
 ?>
 
 <tr>
@@ -177,33 +154,30 @@ while($row=mysqli_fetch_assoc($result)){
 <td><?php echo $row['subject']; ?></td>
 <td><?php echo $row['upload_date']; ?></td>
 <td>
-<a class="download" href="assignments/<?php echo $row['file']; ?>" download>
+<a class="download" 
+href="assignments/<?php echo urlencode($row['file']); ?>" 
+target="_blank">
 <i class="fas fa-download"></i> Download
 </a>
 </td>
 </tr>
 
-<?php 
-}
+<?php
+    }
+
 }else{
 ?>
+
 <tr>
 <td colspan="4" class="empty">
-<i class="fas fa-folder-open"></i><br><br>
 No Assignments Available
 </td>
 </tr>
+
 <?php } ?>
 
 </table>
 
-</div>
-
-<!-- FOOTER -->
-<div class="footer">
-    <a href="student_dashboard.php">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
 </div>
 
 </div>

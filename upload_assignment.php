@@ -8,9 +8,11 @@ if(isset($_POST['upload']))
     $semester=$_POST['semester'];
     $branch=$_POST['branch'];
 
-    $file=$_FILES['file']['name'];
+   $file = time() . "_" . $_FILES['pdf']['name'];
 
-    move_uploaded_file($_FILES['file']['tmp_name'],"assignments/".$file);
+$tmp = $_FILES['pdf']['tmp_name'];
+
+move_uploaded_file($tmp, "assignments/" . $file);
 
     mysqli_query($conn,"INSERT INTO assignments(title,subject,semester,branch,file,upload_date)
     VALUES('$title','$subject','$semester','$branch','$file',CURDATE())");

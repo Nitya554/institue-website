@@ -13,9 +13,10 @@ if (mysqli_num_rows($student) > 0) {
     $branch = $s['branch'];
     $semester = $s['semester'];
 
-    $result = mysqli_query($conn,
-    "SELECT * FROM timetable_pdf
-    WHERE branch='$branch' AND semester='$semester'");
+$result = mysqli_query($conn,
+"SELECT * FROM timetable_pdf
+WHERE LOWER(branch) = LOWER('$branch')
+AND semester = '$semester'");
 
     $row = mysqli_fetch_assoc($result);
 

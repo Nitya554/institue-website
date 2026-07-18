@@ -240,11 +240,11 @@ tr:hover{
 
     <a href="index.html"><i class="fas fa-home"></i> Dashboard</a>
     <a href="faculty_profile.php"><i class="fas fa-user"></i> Profile</a>
-    <a href="attendance.php"><i class="fas fa-clipboard-check"></i> Attendance</a>
+    <a href="attendance.php"><i class="fas fa-clipboard-check"></i>student Attendance</a>
     <a href="admin_upload.php"><i class="fas fa-book"></i> Study Material</a>
-    <a href="upload_assignment.php"><i class="fas fa-file-alt"></i> Assignments</a>
-    <a href="upload_timetable.php"><i class="fas fa-calendar"></i> Timetable</a>
-    <a href="upload_notice.php"><i class="fas fa-bullhorn"></i> Notice</a>
+    <a href="upload_assignment.php"><i class="fas fa-file-alt"></i>upload Assignments</a>
+    <a href="upload_timetable.php"><i class="fas fa-calendar"></i>upload Timetable</a>
+    <a href="upload_notice.php"><i class="fas fa-bullhorn"></i>upload  Notice</a>
     <a href="chatbot.html"><i class="fas fa-robot"></i> AI Chatbot</a>
     <a href="add_student.php"><i class="fas fa-user-plus"></i> Add Student</a>
     <a href="logout.php"><i class="fas fa-sign-out-alt"></i> Logout</a>

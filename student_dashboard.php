@@ -18,7 +18,7 @@ $student = mysqli_fetch_assoc($student_q);
 $result_q = mysqli_query($conn,"SELECT * FROM student_results WHERE enrollment_no='$user'");
 
 /* LAST 5 NOTICES */
-$notice_q = mysqli_query($conn,"SELECT * FROM notices ORDER BY id DESC LIMIT 5");
+$notice_q = mysqli_query($conn,"SELECT * FROM notice_board ORDER BY id DESC LIMIT 5");
 ?>
 <!DOCTYPE html>
 <html>
@@ -241,7 +241,6 @@ tr:hover td{
 <th>Semester</th>
 <th>SPI</th>
 <th>CPI</th>
-<th>Status</th>
 </tr>
 
 <?php while($row=mysqli_fetch_assoc($result_q)) { ?>
@@ -249,7 +248,6 @@ tr:hover td{
 <td><?php echo $row['semester']; ?></td>
 <td><?php echo $row['spi']; ?></td>
 <td><?php echo $row['cpi']; ?></td>
-<td><?php echo $row['status']; ?></td>
 </tr>
 <?php } ?>
 

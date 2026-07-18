@@ -1,17 +1,12 @@
 <?php
 
-$conn = new mysqli(
-"localhost",
-"root",
-"",
-"brainwave_db"
-);
+$conn = new mysqli("localhost","root","","brainwave_db");
 
 if($conn->connect_error){
     die("Connection Failed");
 }
 
-$sql = "SELECT * FROM results";
+$sql = "SELECT * FROM results ORDER BY cpi DESC";
 $result = $conn->query($sql);
 
 ?>
@@ -19,103 +14,162 @@ $result = $conn->query($sql);
 <!DOCTYPE html>
 <html>
 <head>
-<<<<<<< HEAD
-<title>Student Result</title>
-=======
-<title>Student Results</title>
->>>>>>> 1db0ec488451f9d639d184aa441fbaeb4c60d1d5
 
-<link rel="stylesheet" href="style.css">
+<title>Student Result</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 
 body{
-    font-family: Arial, sans-serif;
-    background:#f4f6f9;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #0d6efd, #20c997);
     margin:0;
     padding:20px;
 }
 
+/* Heading */
 h1{
     text-align:center;
-    color:#2563eb;
+    color:white;
+    margin-bottom:20px;
 }
 
-.best-student{
-    width:350px;
-    margin:20px auto;
+/* Container */
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* Highlight Top Student */
+.topper{
     background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    padding:25px;
+    border-radius:15px;
     text-align:center;
+    margin-bottom:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
 }
 
-.best-student img{
-    width:150px;
-    height:150px;
+.topper img{
+    width:140px;
+    height:140px;
     border-radius:50%;
+    border:5px solid #0d6efd;
     object-fit:cover;
 }
 
-.best-student h2{
-    color:#2563eb;
+.topper h2{
+    color:#0d6efd;
+    margin:10px 0;
+}
+
+/* Table */
+.table-box{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    overflow-x:auto;
 }
 
 table{
     width:100%;
     border-collapse:collapse;
-    background:white;
-    margin-top:30px;
 }
 
-table th{
-    background:#2563eb;
+/* Header */
+th{
+    background:#0d6efd;
     color:white;
     padding:12px;
+    font-size:15px;
 }
 
-table td{
+/* Data */
+td{
     padding:10px;
     text-align:center;
-    border:1px solid #ddd;
+    border-bottom:1px solid #eee;
 }
 
+/* Row hover */
+tr:hover{
+    background:#f1f5ff;
+    transition:0.3s;
+}
+
+/* Student image */
 .student-photo{
-    width:80px;
-    height:80px;
+    width:70px;
+    height:70px;
     border-radius:50%;
     object-fit:cover;
+    border:2px solid #0d6efd;
 }
 
+/* Back button */
 .back-btn{
     display:block;
-    width:200px;
-    margin:20px auto;
+    width:220px;
+    margin:30px auto;
     text-align:center;
     text-decoration:none;
-    background:#2563eb;
+    background:#0d6efd;
     color:white;
     padding:12px;
-    border-radius:8px;
+    border-radius:10px;
+    font-size:16px;
+    transition:0.3s;
 }
 
 .back-btn:hover{
-    background:#1d4ed8;
-}
-.table-container{
-    overflow-x:auto;
+    background:#084298;
 }
 
+/* Animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .topper img{
+        width:100px;
+        height:100px;
+    }
+}
 
 </style>
 
 </head>
 <body>
 
-<h1>🏆 Best Student of the Year</h1>
+<div class="container">
 
-<div class="table-container">
+<h1>🏆 Student Results Dashboard</h1>
+
+<?php
+/* Show Top Student */
+if($result->num_rows > 0){
+    $result->data_seek(0);
+    $top = $result->fetch_assoc();
+?>
+
+<div class="topper">
+    <img src="<?php echo $top['student_photo']; ?>">
+    <h2><?php echo $top['student_name']; ?></h2>
+    <p><b>Stream:</b> <?php echo $top['stream']; ?></p>
+    <p><b>CPI:</b> <?php echo $top['cpi']; ?></p>
+    <p><b>Passing Year:</b> <?php echo $top['passing_year']; ?></p>
+</div>
+
+<?php } ?>
+
+<div class="table-box">
+
 <table>
 
 <tr>
@@ -124,38 +178,33 @@ table td{
 <th>Stream</th>
 <th>SPI</th>
 <th>CPI</th>
-<th>Passing Year</th>
+<th>Year</th>
 </tr>
 
 <?php
 
 if($result->num_rows > 0){
 
-while($row = $result->fetch_assoc()){
+    $result->data_seek(0);
 
-echo "<tr>";
+    while($row = $result->fetch_assoc()){
 
-echo "<td>
-<img src='".$row['student_photo']."'
-class='student-photo'>
-</td>";
+        echo "<tr>";
 
-echo "<td>".$row['student_name']."</td>";
+        echo "<td>
+        <img src='".$row['student_photo']."' class='student-photo'>
+        </td>";
 
-echo "<td>".$row['stream']."</td>";
+        echo "<td>".$row['student_name']."</td>";
+        echo "<td>".$row['stream']."</td>";
+        echo "<td>".$row['spi']."</td>";
+        echo "<td>".$row['cpi']."</td>";
+        echo "<td>".$row['passing_year']."</td>";
 
-echo "<td>".$row['spi']."</td>";
+        echo "</tr>";
+    }
 
-echo "<td>".$row['cpi']."</td>";
-
-echo "<td>".$row['passing_year']."</td>";
-
-echo "</tr>";
-
-}
-
-}
-else{
+}else{
 
 echo "<tr>
 <td colspan='6'>No Results Found</td>
@@ -167,9 +216,11 @@ echo "<tr>
 
 </table>
 
-<a href="index.html" class="back-btn">
-🏠 Back to Home
-</a>
+</div>
+
+<a href="index.html" class="back-btn">🏠 Back to Home</a>
+
+</div>
 
 </body>
 </html>

@@ -1,15 +1,47 @@
+<?php
+include("db.php");
+
+if(isset($_POST['upload']))
+{
+    $branch = $_POST['branch'];
+    $semester = $_POST['semester'];
+
+    $file = $_FILES['pdf']['name'];
+    $tmp = $_FILES['pdf']['tmp_name'];
+
+    // Rename file to avoid duplicate
+    $filename = time()."_".$file;
+
+    // ✅ Correct folder name
+    $target = "timetable/".$filename;
+
+    if(move_uploaded_file($tmp, $target))
+    {
+        mysqli_query($conn, "INSERT INTO timetable_pdf(branch, semester, pdf)
+        VALUES('$branch','$semester','$filename')");
+
+        echo "<script>
+        alert('Upload Successful');
+        window.location='upload_timetable.php';
+        </script>";
+    }
+    else
+    {
+        echo "<script>alert('Upload Failed');</script>";
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
-
 <title>Upload Timetable</title>
 
 <style>
-
-/* BODY */
+/* SAME YOUR DESIGN */
 body{
     font-family:'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #1e3c72, #2a5298, #1e40af);
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
     margin:0;
     display:flex;
     justify-content:center;
@@ -17,105 +49,35 @@ body{
     min-height:100vh;
 }
 
-/* CARD */
 .container{
     width:100%;
     max-width:450px;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.1);
     padding:30px;
-    border-radius:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    border-radius:15px;
     color:white;
-    border:1px solid rgba(255,255,255,0.2);
 }
 
-/* TITLE */
-h2{
-    text-align:center;
-    color:#93c5fd;
-    margin-bottom:20px;
-}
+h2{text-align:center;}
 
-/* LABEL */
-label{
-    font-size:14px;
-    color:#dbeafe;
-}
-
-/* INPUT + SELECT */
-select, input{
+select,input{
     width:100%;
     padding:12px;
-    margin-top:6px;
-    margin-bottom:15px;
+    margin:10px 0;
     border-radius:8px;
-    border:1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.1);
-    color:white;
-    font-size:14px;
-    transition:0.3s;
 }
 
-/* FILE INPUT FIX */
-input[type="file"]{
-    background:transparent;
-    color:white;
-}
-
-/* FOCUS EFFECT */
-select:focus, input:focus{
-    border-color:#60a5fa;
-    outline:none;
-    box-shadow:0 0 10px rgba(96,165,250,0.6);
-}
-
-/* BUTTON */
 button{
     width:100%;
     padding:12px;
-    background: linear-gradient(to right, #3b82f6, #2563eb);
+    background:#2563eb;
     color:white;
     border:none;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:16px;
-    transition:0.3s;
-}
-
-/* HOVER */
-button:hover{
-    transform:translateY(-2px);
-    box-shadow:0 5px 15px rgba(0,0,0,0.4);
-}
-select{
-    width:100%;
-    padding:12px;
-    margin-top:6px;
-    margin-bottom:15px;
     border-radius:8px;
-    border:1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.1);
-    color:white;
-    font-size:14px;
-
-    /* IMPORTANT FIX */
-    appearance:none;
-    -webkit-appearance:none;
-    -moz-appearance:none;
-
-    cursor:pointer;
-}
-
-/* Dropdown options */
-select option{
-    background:#1e3c72;   /* dark blue */
-    color:white;
 }
 </style>
 
 </head>
-
 <body>
 
 <div class="container">
@@ -127,12 +89,10 @@ select option{
 <label>Branch</label>
 <select name="branch" required>
 <option value="">Select Branch</option>
-<option>Computer Engineering</option>
-<option>Information Technology</option>
-<option>Artificial Intelligence</option>
-<option>Mechanical Engineering</option>
-<option>Civil Engineering</option>
-<option>Electrical Engineering</option>
+<option>Computer science and Engineering</option>
+<option>civil Engineering</option>
+<option>electrical Engineering</option>
+<option>mechanical Engineering</option>
 </select>
 
 <label>Semester</label>
@@ -146,12 +106,14 @@ select option{
 <option>6</option>
 <option>7</option>
 <option>8</option>
+
+
 </select>
 
-<label>Select Timetable PDF</label>
+<label>Select PDF</label>
 <input type="file" name="pdf" accept=".pdf" required>
 
-<button name="upload">🚀 Upload Timetable</button>
+<button name="upload">Upload</button>
 
 </form>
 

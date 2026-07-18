@@ -529,12 +529,7 @@ nav{
     gap:10px;
 }
 
-footer{
-    background:#2563eb;
-    color:white;
-    text-align:center;
-    padding:15px;
-}
+
 /* Mobile Responsive */
 @media screen and (max-width: 768px) {
 

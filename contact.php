@@ -1,6 +1,6 @@
 
 <?php
-include('auth.php');
+
 
 $conn = new mysqli(
 "localhost",

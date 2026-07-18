@@ -1,140 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
-  <title>Signup</title>
-  <link rel="stylesheet" href="style.css" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      background: linear-gradient(120deg, #2563eb, #1e40af);
-      font-family: Arial, sans-serif;
-    }
-    .signup-container {
-      background: white;
-      padding: 30px;
-      border-radius: 10px;
-      width: 350px;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-    }
-    .signup-container{
-    width:90%;
-    max-width:350px;
-}
-@media(max-width:600px){
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
 
-.signup-container{
-    width:95%;
-    padding:20px;
+<style>
+
+/* ===== BODY ===== */
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+   background:url('images/back.png') center center/cover no-repeat;
+    overflow:hidden;
 }
 
+/* ===== MAIN BOX ===== */
+.container {
+  width: 850px;
+  height: 500px;
+  background: white;
+  margin: 50px auto;
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
 }
-    h2 { text-align: center; color: #2563eb; }
-    input {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border-radius: 6px;
-      border: 1px solid #ddd;
-    }
-    button {
-      width: 100%;
-      padding: 10px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-    button:hover { background: #1e40af; }
-    .link { text-align: center; margin-top: 10px; }
-    .link a { color: #2563eb; text-decoration: none; font-weight: bold; }
-  </style>
+
+/* ===== LEFT SIDE ===== */
+.left {
+  width: 50%;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.left h1 {
+  font-size: 28px;
+}
+
+.left p {
+  text-align: center;
+  margin: 10px 0;
+}
+
+.left img {
+  width: 220px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+/* ===== RIGHT SIDE ===== */
+.right {
+  width: 50%;
+  padding: 40px;
+}
+
+.right h2 {
+  text-align: center;
+  color: #2563eb;
+}
+
+/* ===== INPUTS ===== */
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+input:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 5px rgba(37,99,235,0.5);
+}
+
+/* ===== BUTTON ===== */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+/* ===== RADIO ===== */
+.radio-group {
+  margin: 10px 0;
+}
+
+/* ===== LINK ===== */
+.link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .container {
+    flex-direction: column;
+    height: auto;
+    width: 95%;
+  }
+
+  .left, .right {
+    width: 100%;
+  }
+}
+
+</style>
 </head>
+
 <body>
-  <div class="signup-container">
-    <h2>Create Account</h2>
-   <form id="signupForm">
 
-<h3>Create Password</h3>
+<div class="container">
 
-<label>Register As</label><br>
-
-<input type="radio" name="user_type" value="student" checked>
-Student
-
-<input type="radio" name="user_type" value="faculty">
-Faculty
-
-<br><br>
-
-<label>Enrollment No / Faculty ID</label>
-
-<input
-type="text"
-id="userid"
-required>
-
-<label>Password</label>
-
-<input
-type="password"
-id="password"
-required>
-
-<button>
-Create Password
-</button>
-
-</form>
-    <div class="link">
-      Already have an account? <a href="login.html">Login</a>
-    </div>
+  <!-- LEFT SIDE -->
+  <div class="left">
+    <h1>Create Account</h1>
+    <p>Join Brainwave Institute Portal</p>
+    <img src="images/login.png" alt="Login Image">
   </div>
 
-  <script>
-document.getElementById("signupForm").addEventListener("submit",function(e){
+  <!-- RIGHT SIDE -->
+  <div class="right">
 
-e.preventDefault();
+    <h2>Signup</h2>
 
-let fd=new FormData();
+    <form id="signupForm">
 
-fd.append("userid",
-document.getElementById("userid").value);
+      <div class="radio-group">
+        <label><input type="radio" name="user_type" value="student" checked> Student</label>
+        <label><input type="radio" name="user_type" value="faculty"> Faculty</label>
+      </div>
 
-fd.append("password",
-document.getElementById("password").value);
+      <input type="text" id="userid" placeholder="Enrollment / Faculty ID" required>
 
-fd.append("type",
-document.querySelector('input[name="user_type"]:checked').value);
+      <input type="password" id="password" placeholder="Password" required>
 
-fetch("signup.php",{
+      <button type="submit">Create Account</button>
 
-method:"POST",
+    </form>
 
-body:fd
+    <div class="link">
+      Already have account? <a href="login.html">Login</a>
+    </div>
 
-})
+  </div>
 
-.then(r=>r.text())
+</div>
 
-.then(data=>{
+<script>
 
-alert(data);
+document.getElementById("signupForm").addEventListener("submit", function(e){
 
-if(data=="Password Created")
-{
-window.location="login.html";
-}
+  e.preventDefault();
+
+  let fd = new FormData();
+
+  fd.append("userid", document.getElementById("userid").value);
+  fd.append("password", document.getElementById("password").value);
+  fd.append("type", document.querySelector('input[name="user_type"]:checked').value);
+
+  fetch("signup.php", {
+    method: "POST",
+    body: fd
+  })
+  .then(r => r.text())
+  .then(data => {
+    alert(data);
+
+    if(data.trim() === "Password Created"){
+      window.location = "login.html";
+    }
+  });
 
 });
 
-});
 </script>
+
 </body>
 </html>

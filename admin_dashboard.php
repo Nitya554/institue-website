@@ -5,7 +5,7 @@ include("db.php");
 // TOTAL COUNTS
 $total_students = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM students"));
 $total_faculty = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM faculty"));
-$total_notice = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM notices"));
+$total_notice = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM notice_board"));
 $total_material = mysqli_num_rows(mysqli_query($conn, "SELECT * FROM study_materials"));
 // RECENT (LAST 2 DAYS)
 $recent_students = mysqli_query($conn,
@@ -228,7 +228,7 @@ body {
     <a href="admin_upload.php"><i class="fas fa-book"></i> Study Material</a>
     <a href="upload_notice.php"><i class="fas fa-bullhorn"></i> Notice</a>
     <a href="admin_upload_result.php"><i class="fas fa-file"></i> Upload Result</a>
-    
+    <a href="add_result.html"><i class="fas fa-file"></i>Add topper</a>
     <a href="promote_students.php"><i class="fas fa-arrow-up"></i> Promote Students</a>
     <a href="logout.php"><i class="fas fa-sign-out-alt"></i> Logout</a>
 </div>
