@@ -195,6 +195,7 @@ tr:hover td{
             <li onclick="location.href='student_assignments.php'">Assignments</li>
             <li onclick="location.href='student_timetable.php'">Timetable</li>
             <li onclick="location.href='notice.php'">Notice Board</li>
+            <li onclick="location.href='chatbot.html'">AI Chatbot</li>
             <li onclick="location.href='logout.php'">Logout</li>
         </ul>
 
